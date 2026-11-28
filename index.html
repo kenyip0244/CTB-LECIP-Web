@@ -5985,5 +5985,37 @@ runBootSequence(false);
   };
 })();
 </script>
+<script>
+(function initAlwaysWakeLock() {
+  if (window._alwaysWakeLockInit) return;
+  window._alwaysWakeLockInit = true;
+  let wakeLock = null;
+
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    if (document.visibilityState !== 'visible') return;
+    if (wakeLock && !wakeLock.released) return;
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => {
+        wakeLock = null;
+        if (document.visibilityState === 'visible') {
+          setTimeout(requestWakeLock, 500);
+        }
+      });
+    } catch (_) {}
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, requestWakeLock, { passive: true });
+  });
+
+  requestWakeLock();
+})();
+</script>
 </body>
 </html>
