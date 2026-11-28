@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-28T12:59:12.351Z",
+  "updatedAt": "2026-11-28T13:27:01.846Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -1052,6 +1052,7 @@
     "10361": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1308_A.mp3",
     "10370": "audio/stops/Cyberport.mp3",
     "11084": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1873_A.mp3",
+    "12072": "audio/stops/Terminal 1.mp3",
     "12250": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1880_a.mp3",
     "12368": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1791_A.mp3",
     "12371": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1413_A.mp3",
@@ -14438,6 +14439,37 @@
       "note": "",
       "updatedBy": "Ken"
     },
+    "audio/stops/Airport (Ground Transportation Centre)_A.mp3": {
+      "stopId": "929",
+      "stopIds": [
+        "929"
+      ],
+      "routeMode": "specific",
+      "routes": [
+        "A10",
+        "A11",
+        "A12",
+        "A17",
+        "A20",
+        "A21",
+        "A22",
+        "A23",
+        "A25",
+        "A26",
+        "A28",
+        "A28X",
+        "A29"
+      ],
+      "tripMode": "all",
+      "tripNames": [
+        "A10-機場 (地面運輸中心)-1"
+      ],
+      "scope": "single",
+      "heardTc": "機場 (地面運輸中心)",
+      "heardEn": "Airport (Ground Transportation Centre)",
+      "note": "",
+      "updatedBy": "Ken"
+    },
     "audio/stops/Ap Lei Chau Drive.mp3": {
       "stopId": "451",
       "stopIds": [
@@ -16102,6 +16134,36 @@
       "scope": "single",
       "heardTc": "廟街",
       "heardEn": "Temple Street",
+      "note": "",
+      "updatedBy": "Ken"
+    },
+    "audio/stops/Terminal 1.mp3": {
+      "stopId": "12072",
+      "stopIds": [
+        "12072"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "機場 (1 號客運大樓)",
+      "heardEn": "Airport (Terminal 1)",
+      "note": "",
+      "updatedBy": "Ken"
+    },
+    "audio/stops/Terminal 2.mp3": {
+      "stopId": "10000401",
+      "stopIds": [
+        "10000401"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "機場 (2 號客運大樓)",
+      "heardEn": "Airport (Terminal 2)",
       "note": "",
       "updatedBy": "Ken"
     },
@@ -27980,6 +28042,35 @@
       "updatedBy": "Ken"
     },
     {
+      "audioPath": "audio/stops/Airport (Ground Transportation Centre)_A.mp3",
+      "stopIds": [
+        "929"
+      ],
+      "routeMode": "specific",
+      "routes": [
+        "A10",
+        "A11",
+        "A12",
+        "A17",
+        "A20",
+        "A21",
+        "A22",
+        "A23",
+        "A25",
+        "A26",
+        "A28",
+        "A28X",
+        "A29"
+      ],
+      "tripMode": "all",
+      "tripNames": [
+        "A10-機場 (地面運輸中心)-1"
+      ],
+      "note": "",
+      "updatedAt": "2026-11-28T13:23:57.849Z",
+      "updatedBy": "Ken"
+    },
+    {
       "audioPath": "audio/stops/Ap Lei Chau Drive.mp3",
       "stopIds": [
         "451",
@@ -29439,6 +29530,32 @@
       "updatedBy": "Ken"
     },
     {
+      "audioPath": "audio/stops/Terminal 1.mp3",
+      "stopIds": [
+        "12072"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-28T13:11:06.473Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/Terminal 2.mp3",
+      "stopIds": [
+        "10000401"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-28T13:11:49.854Z",
+      "updatedBy": "Ken"
+    },
+    {
       "audioPath": "audio/stops/The Oasis Ap Lei Chau Estate.mp3",
       "stopIds": [
         "454"
@@ -30857,6 +30974,42 @@
       "intervalMin": 5,
       "note": "",
       "updatedAt": "2026-11-26T11:29:08.596Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/CTB Peak route.mp3",
+      "kind": "location",
+      "stopIds": [],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "",
+      "lat": 22.353567,
+      "lng": 114.082492,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-28T13:01:36.912Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/+Approaching Airport.mp3",
+      "kind": "location",
+      "stopIds": [],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "",
+      "lat": 22.29273,
+      "lng": 113.938648,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-28T13:26:32.798Z",
       "updatedBy": "Ken"
     }
   ],
