@@ -1,542 +1,542 @@
 [
-  {
-    "code": 1,
-    "titleTc": "緊握扶手",
-    "titleSc": "緊握扶手",
-    "titleEn": "Please hold the handrail",
-    "ttsTc": "緊握扶手",
-    "ttsSc": "",
-    "ttsEn": "Please hold the handrail",
-    "audioFile": "audio/announcements/01.wav"
-  },
-  {
-    "code": 2,
-    "titleTc": "放好行李",
-    "titleSc": "放好行李",
-    "titleEn": "Please place your luggage properly",
-    "ttsTc": "放好行李",
-    "ttsSc": "",
-    "ttsEn": "Please place your luggage properly",
-    "audioFile": "audio/announcements/02.wav"
-  },
-  {
-    "code": 3,
-    "titleTc": "保持車廂清潔",
-    "titleSc": "保持車廂清潔",
-    "titleEn": "Please keep the bus clean",
-    "ttsTc": "保持車廂清潔",
-    "ttsSc": "",
-    "ttsEn": "Please keep the bus clean",
-    "audioFile": "audio/announcements/03.wav"
-  },
-  {
-    "code": 4,
-    "titleTc": "突發事故過客",
-    "titleSc": "突發事故過客",
-    "titleEn": "Bus transfer due to incident",
-    "ttsTc": "突發事故過客",
-    "ttsSc": "",
-    "ttsEn": "Bus transfer due to incident",
-    "audioFile": "audio/announcements/04.wav"
-  },
-  {
-    "code": 5,
-    "titleTc": "上層仍有座位",
-    "titleSc": "上層仍有座位",
-    "titleEn": "Seats are available on the upper deck",
-    "ttsTc": "上層仍有座位",
-    "ttsSc": "",
-    "ttsEn": "Seats are available on the upper deck",
-    "audioFile": "audio/announcements/05.wav"
-  },
-  {
-    "code": 6,
-    "titleTc": "行入車尾",
-    "titleSc": "行入車尾",
-    "titleEn": "Please move inside to the rear of the bus",
-    "ttsTc": "行入車尾",
-    "ttsSc": "",
-    "ttsEn": "Please move inside to the rear of the bus",
-    "audioFile": "audio/announcements/06.wav"
-  },
-  {
-    "code": 7,
-    "titleTc": "上層及梯間勿站立",
-    "titleSc": "上層及梯間勿站立",
-    "titleEn": "No standing on the upper deck and staircase",
-    "ttsTc": "上層及梯間勿站立",
-    "ttsSc": "",
-    "ttsEn": "No standing on the upper deck and staircase",
-    "audioFile": "audio/announcements/07.wav"
-  },
-  {
-    "code": 8,
-    "titleTc": "擠塞,班次受阻",
-    "titleSc": "擠塞,班次受阻",
-    "titleEn": "Service delayed due to traffic congestion",
-    "ttsTc": "擠塞,班次受阻",
-    "ttsSc": "",
-    "ttsEn": "Service delayed due to traffic congestion",
-    "audioFile": "audio/announcements/08.wav"
-  },
-  {
-    "code": 9,
-    "titleTc": "改道,車站受影響",
-    "titleSc": "改道,車站受影響",
-    "titleEn": "Bus stops affected due to traffic diversion",
-    "ttsTc": "改道,車站受影響",
-    "ttsSc": "",
-    "ttsEn": "Bus stops affected due to traffic diversion",
-    "audioFile": "audio/announcements/09.wav"
-  },
-  {
-    "code": 10,
-    "titleTc": "改道,車程延長",
-    "titleSc": "改道,車程延長",
-    "titleEn": "Journey time extended due to diversion",
-    "ttsTc": "改道,車程延長",
-    "ttsSc": "",
-    "ttsEn": "Journey time extended due to diversion",
-    "audioFile": "audio/announcements/10.wav"
-  },
-  {
-    "code": 11,
-    "titleTc": "調整班次",
-    "titleSc": "調整班次",
-    "titleEn": "Service adjustment",
-    "ttsTc": "調整班次",
-    "ttsSc": "",
-    "ttsEn": "Service adjustment",
-    "audioFile": "audio/announcements/11.wav"
-  },
-  {
-    "code": 12,
-    "titleTc": "調校至靜音模式",
-    "titleSc": "調校至靜音模式",
-    "titleEn": "Please switch your mobile phone to silent mode",
-    "ttsTc": "調校至靜音模式",
-    "ttsSc": "",
-    "ttsEn": "Please switch your mobile phone to silent mode",
-    "audioFile": "audio/announcements/12.wav"
-  },
-  {
-    "code": 13,
-    "titleTc": "將聲浪減低",
-    "titleSc": "將聲浪減低",
-    "titleEn": "Please lower the volume",
-    "ttsTc": "將聲浪減低",
-    "ttsSc": "",
-    "ttsEn": "Please lower the volume",
-    "audioFile": "audio/announcements/13.wav"
-  },
-  {
-    "code": 14,
-    "titleTc": "讓座予有需要人士",
-    "titleSc": "讓座予有需要人士",
-    "titleEn": "Please offer your seat to those in need",
-    "ttsTc": "讓座予有需要人士",
-    "ttsSc": "",
-    "ttsEn": "Please offer your seat to those in need",
-    "audioFile": "audio/announcements/14.wav"
-  },
-  {
-    "code": 15,
-    "titleTc": "落車請按鐘",
-    "titleSc": "落車請按鐘",
-    "titleEn": "Please press the bell before alighting",
-    "ttsTc": "落車請按鐘",
-    "ttsSc": "",
-    "ttsEn": "Please press the bell before alighting",
-    "audioFile": "audio/announcements/15.wav"
-  },
-  {
-    "code": 16,
-    "titleTc": "即將到達終點站",
-    "titleSc": "即將到達終點站",
-    "titleEn": "Approaching the terminus",
-    "ttsTc": "即將到達終點站",
-    "ttsSc": "",
-    "ttsEn": "Approaching the terminus",
-    "audioFile": "audio/announcements/16.wav"
-  },
-  {
-    "code": 17,
-    "titleTc": "此站為終點站",
-    "titleSc": "此站為終點站",
-    "titleEn": "This stop is the terminus",
-    "ttsTc": "此站為終點站",
-    "ttsSc": "",
-    "ttsEn": "This stop is the terminus",
-    "audioFile": "audio/announcements/17.wav"
-  },
-  {
-    "code": 18,
-    "titleTc": "收摺嬰兒車",
-    "titleSc": "收摺嬰兒車",
-    "titleEn": "Please fold your baby stroller",
-    "ttsTc": "收摺嬰兒車",
-    "ttsSc": "",
-    "ttsEn": "Please fold your baby stroller",
-    "audioFile": "audio/announcements/18.wav"
-  },
-  {
-    "code": 19,
-    "titleTc": "輪椅上落",
-    "titleSc": "輪椅上落",
-    "titleEn": "Wheelchair boarding and alighting",
-    "ttsTc": "輪椅上落",
-    "ttsSc": "",
-    "ttsEn": "Wheelchair boarding and alighting",
-    "audioFile": "audio/announcements/19.wav"
-  },
-  {
-    "code": 20,
-    "titleTc": "配戴安全帶",
-    "titleSc": "配戴安全帶",
-    "titleEn": "Please fasten your seat belt",
-    "ttsTc": "配戴安全帶",
-    "ttsSc": "",
-    "ttsEn": "Please fasten your seat belt",
-    "audioFile": "audio/announcements/20.wav"
-  },
-  {
-    "code": 21,
-    "titleTc": "短途分段收費拍卡",
-    "titleSc": "短途分段收費拍卡",
-    "titleEn": "Please tap your card for short-haul section fare",
-    "ttsTc": "短途分段收費拍卡",
-    "ttsSc": "",
-    "ttsEn": "Please tap your card for short-haul section fare",
-    "audioFile": "audio/announcements/21.wav"
-  },
-  {
-    "code": 22,
-    "titleTc": "旺角為終點站",
-    "titleSc": "旺角為終點站",
-    "titleEn": "Mong Kok is the terminus",
-    "ttsTc": "旺角為終點站",
-    "ttsSc": "",
-    "ttsEn": "Mong Kok is the terminus",
-    "audioFile": "audio/announcements/22.wav"
-  },
-  {
-    "code": 23,
-    "titleTc": "銅鑼灣為終點站",
-    "titleSc": "銅鑼灣為終點站",
-    "titleEn": "Causeway Bay is the terminus",
-    "ttsTc": "銅鑼灣為終點站",
-    "ttsSc": "",
-    "ttsEn": "Causeway Bay is the terminus",
-    "audioFile": "audio/announcements/23.wav"
-  },
-  {
-    "code": 24,
-    "titleTc": "金鐘為終點站",
-    "titleSc": "金鐘為終點站",
-    "titleEn": "Admiralty is the terminus",
-    "ttsTc": "金鐘為終點站",
-    "ttsSc": "",
-    "ttsEn": "Admiralty is the terminus",
-    "audioFile": "audio/announcements/24.wav"
-  },
-  {
-    "code": 25,
-    "titleTc": "中環為終點站",
-    "titleSc": "中環為終點站",
-    "titleEn": "Central is the terminus",
-    "ttsTc": "中環為終點站",
-    "ttsSc": "",
-    "ttsEn": "Central is the terminus",
-    "audioFile": "audio/announcements/25.wav"
-  },
-  {
-    "code": 26,
-    "titleTc": "不經環翠道",
-    "titleSc": "不經環翠道",
-    "titleEn": "Omit Wan Tsui Road",
-    "ttsTc": "不經環翠道",
-    "ttsSc": "",
-    "ttsEn": "Omit Wan Tsui Road",
-    "audioFile": "audio/announcements/26.wav"
-  },
-  {
-    "code": 27,
-    "titleTc": "-報站測試-",
-    "titleSc": "-報站測試-",
-    "titleEn": "Announcement Test",
-    "ttsTc": "",
-    "ttsSc": "",
-    "ttsEn": "Announcement Test",
-    "audioFile": "audio/announcements/27.wav"
-  },
-  {
-    "code": 28,
-    "titleTc": "稍作停留",
-    "titleSc": "稍作停留",
-    "titleEn": "Short pause",
-    "ttsTc": "稍作停留",
-    "ttsSc": "",
-    "ttsEn": "Short pause",
-    "audioFile": "audio/announcements/28.wav"
-  },
-  {
-    "code": 29,
-    "titleTc": "開車緊握扶手",
-    "titleSc": "開車緊握扶手",
-    "titleEn": "Hold the handrail while the bus is moving",
-    "ttsTc": "開車緊握扶手",
-    "ttsSc": "",
-    "ttsEn": "Hold the handrail while the bus is moving",
-    "audioFile": "audio/announcements/29.wav"
-  },
-  {
-    "code": 30,
-    "titleTc": "請勿走動",
-    "titleSc": "請勿走動",
-    "titleEn": "Please do not walk around",
-    "ttsTc": "請勿走動",
-    "ttsSc": "",
-    "ttsEn": "Please do not walk around",
-    "audioFile": "audio/announcements/30.wav"
-  },
-  {
-    "code": 31,
-    "titleTc": "深圳灣屬禁區",
-    "titleSc": "深圳灣屬禁區",
-    "titleEn": "Shenzhen Bay Port is a closed area",
-    "ttsTc": "深圳灣屬禁區",
-    "ttsSc": "",
-    "ttsEn": "Shenzhen Bay Port is a closed area",
-    "audioFile": "audio/announcements/31.wav"
-  },
-  {
-    "code": 32,
-    "titleTc": "小心看管財物",
-    "titleSc": "小心看管財物",
-    "titleEn": "Please take care of your personal belongings",
-    "ttsTc": "小心看管財物",
-    "ttsSc": "",
-    "ttsEn": "Please take care of your personal belongings",
-    "audioFile": "audio/announcements/32.wav"
-  },
-  {
-    "code": 33,
-    "titleTc": "看管行李停定離開",
-    "titleSc": "看管行李停定離開",
-    "titleEn": "Look after your luggage and leave only after the bus stops",
-    "ttsTc": "看管行李停定離開",
-    "ttsSc": "",
-    "ttsEn": "Look after your luggage and leave only after the bus stops",
-    "audioFile": "audio/announcements/33.wav"
-  },
-  {
-    "code": 34,
-    "titleTc": "車門即將關上",
-    "titleSc": "車門即將關上",
-    "titleEn": "Doors are closing",
-    "ttsTc": "車門即將關上",
-    "ttsSc": "",
-    "ttsEn": "Doors are closing",
-    "audioFile": "audio/announcements/34.wav"
-  },
-  {
-    "code": 35,
-    "titleTc": "放好行李箱",
-    "titleSc": "放好行李箱",
-    "titleEn": "Please place your suitcase properly",
-    "ttsTc": "放好行李箱",
-    "ttsSc": "",
-    "ttsEn": "Please place your suitcase properly",
-    "audioFile": "audio/announcements/35.wav"
-  },
-  {
-    "code": 36,
-    "titleTc": "林士街為終點站",
-    "titleSc": "林士街為終點站",
-    "titleEn": "Rumsey Street is the terminus",
-    "ttsTc": "林士街為終點站",
-    "ttsSc": "",
-    "ttsEn": "Rumsey Street is the terminus",
-    "audioFile": "audio/announcements/36.wav"
-  },
-  {
-    "code": 37,
-    "titleTc": "經英皇道不經東廊",
-    "titleSc": "經英皇道不經東廊",
-    "titleEn": "Via King's Road, omit Island Eastern Corridor",
-    "ttsTc": "經英皇道不經東廊",
-    "ttsSc": "",
-    "ttsEn": "Via King's Road, omit Island Eastern Corridor",
-    "audioFile": "audio/announcements/37.wav"
-  },
-  {
-    "code": 38,
-    "titleTc": "經紅隧往港島",
-    "titleSc": "經紅隧往港島",
-    "titleEn": "Via Cross-Harbour Tunnel to Hong Kong Island",
-    "ttsTc": "經紅隧往港島",
-    "ttsSc": "",
-    "ttsEn": "Via Cross-Harbour Tunnel to Hong Kong Island",
-    "audioFile": "audio/announcements/38.wav"
-  },
-  {
-    "code": 39,
-    "titleTc": "到灣仔再往上環",
-    "titleSc": "到灣仔再往上環",
-    "titleEn": "To Wan Chai then Sheung Wan",
-    "ttsTc": "到灣仔再往上環",
-    "ttsSc": "",
-    "ttsEn": "To Wan Chai then Sheung Wan",
-    "audioFile": "audio/announcements/39.wav"
-  },
-  {
-    "code": 40,
-    "titleTc": "先到金鐘再往上環",
-    "titleSc": "先到金鐘再往上環",
-    "titleEn": "To Admiralty first then Sheung Wan",
-    "ttsTc": "先到金鐘再往上環",
-    "ttsSc": "",
-    "ttsEn": "To Admiralty first then Sheung Wan",
-    "audioFile": "audio/announcements/40.wav"
-  },
-  {
-    "code": 41,
-    "titleTc": "不經上環請轉車",
-    "titleSc": "不經上環請轉車",
-    "titleEn": "Omit Sheung Wan, please interchange",
-    "ttsTc": "不經上環請轉車",
-    "ttsSc": "",
-    "ttsEn": "Omit Sheung Wan, please interchange",
-    "audioFile": "audio/announcements/41.wav"
-  },
-  {
-    "code": 42,
-    "titleTc": "灣仔軒尼詩道終點",
-    "titleSc": "灣仔軒尼詩道終點",
-    "titleEn": "Hennessy Road Wan Chai is the terminus",
-    "ttsTc": "灣仔軒尼詩道終點",
-    "ttsSc": "",
-    "ttsEn": "Hennessy Road Wan Chai is the terminus",
-    "audioFile": "audio/announcements/42.wav"
-  },
-  {
-    "code": 43,
-    "titleTc": "不停佐敦油麻地",
-    "titleSc": "不停佐敦油麻地",
-    "titleEn": "Non-stop at Jordan and Yau Ma Tei",
-    "ttsTc": "不停佐敦油麻地",
-    "ttsSc": "",
-    "ttsEn": "Non-stop at Jordan and Yau Ma Tei",
-    "audioFile": "audio/announcements/43.wav"
-  },
-  {
-    "code": 44,
-    "titleTc": "旺角為終點站",
-    "titleSc": "旺角為終點站",
-    "titleEn": "Mong Kok is the terminus",
-    "ttsTc": "旺角為終點站",
-    "ttsSc": "",
-    "ttsEn": "Mong Kok is the terminus",
-    "audioFile": "audio/announcements/44.wav"
-  },
-  {
-    "code": 45,
-    "titleTc": "紅隧下一站太子",
-    "titleSc": "紅隧下一站太子",
-    "titleEn": "Next stop after Cross-Harbour Tunnel is Prince Edward",
-    "ttsTc": "紅隧下一站太子",
-    "ttsSc": "",
-    "ttsEn": "Next stop after Cross-Harbour Tunnel is Prince Edward",
-    "audioFile": "audio/announcements/45.wav"
-  },
-  {
-    "code": 46,
-    "titleTc": "T2 已啟用",
-    "titleSc": "T2 已啟用",
-    "titleEn": "Terminal 2 is now open",
-    "ttsTc": "T2 已啟用",
-    "ttsSc": "",
-    "ttsEn": "Terminal 2 is now open",
-    "audioFile": "audio/announcements/46.wav"
-  },
-  {
-    "code": 47,
-    "titleTc": "往港珠澳留在車上",
-    "titleSc": "往港珠澳留在車上",
-    "titleEn": "Passengers to HZMB Port please remain on board",
-    "ttsTc": "往港珠澳留在車上",
-    "ttsSc": "",
-    "ttsEn": "Passengers to HZMB Port please remain on board",
-    "audioFile": "audio/announcements/47.wav"
-  },
-  {
-    "code": 48,
-    "titleTc": "循環線乘搭限制",
-    "titleSc": "循環線乘搭限制",
-    "titleEn": "Circular route boarding restriction",
-    "ttsTc": "循環線乘搭限制",
-    "ttsSc": "",
-    "ttsEn": "Circular route boarding restriction",
-    "audioFile": "audio/announcements/48.wav"
-  },
-  {
-    "code": 49,
-    "titleTc": "公司宣傳影片",
-    "titleSc": "公司宣傳影片",
-    "titleEn": "Company promotional video",
-    "ttsTc": "公司宣傳影片",
-    "ttsSc": "",
-    "ttsEn": "Company promotional video",
-    "audioFile": "audio/announcements/49.wav"
-  },
-  {
-    "code": 50,
-    "titleTc": "觀光城巴影片",
-    "titleSc": "觀光城巴影片",
-    "titleEn": "Citybus Sightseeing video",
-    "ttsTc": "觀光城巴影片",
-    "ttsSc": "",
-    "ttsEn": "Citybus Sightseeing video",
-    "audioFile": "audio/announcements/50.wav"
-  },
-  {
-    "code": 51,
-    "titleTc": "開篷勿伸出欄外",
-    "titleSc": "開篷勿伸出欄外",
-    "titleEn": "Do not lean out of the railing on open-top bus",
-    "ttsTc": "開篷勿伸出欄外",
-    "ttsSc": "",
-    "ttsEn": "Do not lean out of the railing on open-top bus",
-    "audioFile": "audio/announcements/51.wav"
-  },
-  {
-    "code": 52,
-    "titleTc": "回程車資或一天票",
-    "titleSc": "回程車資或一天票",
-    "titleEn": "Return fare or Day Pass",
-    "ttsTc": "回程車資或一天票",
-    "ttsSc": "",
-    "ttsEn": "Return fare or Day Pass",
-    "audioFile": "audio/announcements/52.wav"
-  },
-  {
-    "code": 53,
-    "titleTc": "備用",
-    "titleSc": "備用",
-    "titleEn": "Spare",
-    "ttsTc": "",
-    "ttsSc": "",
-    "ttsEn": "Spare",
-    "audioFile": "audio/announcements/53.wav"
-  },
-  {
-    "code": 54,
-    "titleTc": "事故",
-    "titleSc": "事故",
-    "titleEn": "Incident",
-    "ttsTc": "事故",
-    "ttsSc": "",
-    "ttsEn": "Incident",
-    "audioFile": "audio/announcements/54.wav"
-  }
+    {
+        "code":  1,
+        "titleTc":  "緊握扶手",
+        "titleSc":  "緊握扶手",
+        "titleEn":  "Please hold the handrail",
+        "ttsTc":  "緊握扶手",
+        "ttsSc":  "",
+        "ttsEn":  "Please hold the handrail",
+        "audioFile":  "audio/announcements/01.wav"
+    },
+    {
+        "code":  2,
+        "titleTc":  "放好行李",
+        "titleSc":  "放好行李",
+        "titleEn":  "Please place your luggage properly",
+        "ttsTc":  "放好行李",
+        "ttsSc":  "",
+        "ttsEn":  "Please place your luggage properly",
+        "audioFile":  "audio/announcements/02.wav"
+    },
+    {
+        "code":  3,
+        "titleTc":  "保持車廂清潔",
+        "titleSc":  "保持車廂清潔",
+        "titleEn":  "Please keep the bus clean",
+        "ttsTc":  "保持車廂清潔",
+        "ttsSc":  "",
+        "ttsEn":  "Please keep the bus clean",
+        "audioFile":  "audio/announcements/03.wav"
+    },
+    {
+        "code":  4,
+        "titleTc":  "突發事故過客",
+        "titleSc":  "突發事故過客",
+        "titleEn":  "Bus transfer due to incident",
+        "ttsTc":  "突發事故過客",
+        "ttsSc":  "",
+        "ttsEn":  "Bus transfer due to incident",
+        "audioFile":  "audio/announcements/04.wav"
+    },
+    {
+        "code":  5,
+        "titleTc":  "上層仍有座位",
+        "titleSc":  "上層仍有座位",
+        "titleEn":  "Seats are available on the upper deck",
+        "ttsTc":  "上層仍有座位",
+        "ttsSc":  "",
+        "ttsEn":  "Seats are available on the upper deck",
+        "audioFile":  "audio/announcements/05.wav"
+    },
+    {
+        "code":  6,
+        "titleTc":  "行入車尾",
+        "titleSc":  "行入車尾",
+        "titleEn":  "Please move inside to the rear of the bus",
+        "ttsTc":  "行入車尾",
+        "ttsSc":  "",
+        "ttsEn":  "Please move inside to the rear of the bus",
+        "audioFile":  "audio/announcements/06.wav"
+    },
+    {
+        "code":  7,
+        "titleTc":  "上層及梯間勿站立",
+        "titleSc":  "上層及梯間勿站立",
+        "titleEn":  "No standing on the upper deck and staircase",
+        "ttsTc":  "上層及梯間勿站立",
+        "ttsSc":  "",
+        "ttsEn":  "No standing on the upper deck and staircase",
+        "audioFile":  "audio/announcements/07.wav"
+    },
+    {
+        "code":  8,
+        "titleTc":  "擠塞,班次受阻",
+        "titleSc":  "擠塞,班次受阻",
+        "titleEn":  "Service delayed due to traffic congestion",
+        "ttsTc":  "擠塞,班次受阻",
+        "ttsSc":  "",
+        "ttsEn":  "Service delayed due to traffic congestion",
+        "audioFile":  "audio/announcements/08.wav"
+    },
+    {
+        "code":  9,
+        "titleTc":  "改道,車站受影響",
+        "titleSc":  "改道,車站受影響",
+        "titleEn":  "Bus stops affected due to traffic diversion",
+        "ttsTc":  "改道,車站受影響",
+        "ttsSc":  "",
+        "ttsEn":  "Bus stops affected due to traffic diversion",
+        "audioFile":  "audio/announcements/09.wav"
+    },
+    {
+        "code":  10,
+        "titleTc":  "改道,車程延長",
+        "titleSc":  "改道,車程延長",
+        "titleEn":  "Journey time extended due to diversion",
+        "ttsTc":  "改道,車程延長",
+        "ttsSc":  "",
+        "ttsEn":  "Journey time extended due to diversion",
+        "audioFile":  "audio/announcements/10.wav"
+    },
+    {
+        "code":  11,
+        "titleTc":  "調整班次",
+        "titleSc":  "調整班次",
+        "titleEn":  "Service adjustment",
+        "ttsTc":  "調整班次",
+        "ttsSc":  "",
+        "ttsEn":  "Service adjustment",
+        "audioFile":  "audio/announcements/11.wav"
+    },
+    {
+        "code":  12,
+        "titleTc":  "調校至靜音模式",
+        "titleSc":  "調校至靜音模式",
+        "titleEn":  "Please switch your mobile phone to silent mode",
+        "ttsTc":  "調校至靜音模式",
+        "ttsSc":  "",
+        "ttsEn":  "Please switch your mobile phone to silent mode",
+        "audioFile":  "audio/announcements/12.wav"
+    },
+    {
+        "code":  13,
+        "titleTc":  "將聲浪減低",
+        "titleSc":  "將聲浪減低",
+        "titleEn":  "Please lower the volume",
+        "ttsTc":  "將聲浪減低",
+        "ttsSc":  "",
+        "ttsEn":  "Please lower the volume",
+        "audioFile":  "audio/announcements/13.wav"
+    },
+    {
+        "code":  14,
+        "titleTc":  "讓座予有需要人士",
+        "titleSc":  "讓座予有需要人士",
+        "titleEn":  "Please offer your seat to those in need",
+        "ttsTc":  "讓座予有需要人士",
+        "ttsSc":  "",
+        "ttsEn":  "Please offer your seat to those in need",
+        "audioFile":  "audio/announcements/14.wav"
+    },
+    {
+        "code":  15,
+        "titleTc":  "落車請按鐘",
+        "titleSc":  "落車請按鐘",
+        "titleEn":  "Please press the bell before alighting",
+        "ttsTc":  "落車請按鐘",
+        "ttsSc":  "",
+        "ttsEn":  "Please press the bell before alighting",
+        "audioFile":  "audio/announcements/15.wav"
+    },
+    {
+        "code":  16,
+        "titleTc":  "即將到達終點站",
+        "titleSc":  "即將到達終點站",
+        "titleEn":  "Approaching the terminus",
+        "ttsTc":  "即將到達終點站",
+        "ttsSc":  "",
+        "ttsEn":  "Approaching the terminus",
+        "audioFile":  "audio/announcements/16.wav"
+    },
+    {
+        "code":  17,
+        "titleTc":  "此站為終點站",
+        "titleSc":  "此站為終點站",
+        "titleEn":  "This stop is the terminus",
+        "ttsTc":  "此站為終點站",
+        "ttsSc":  "",
+        "ttsEn":  "This stop is the terminus",
+        "audioFile":  "audio/announcements/17.wav"
+    },
+    {
+        "code":  18,
+        "titleTc":  "收摺嬰兒車",
+        "titleSc":  "收摺嬰兒車",
+        "titleEn":  "Please fold your baby stroller",
+        "ttsTc":  "收摺嬰兒車",
+        "ttsSc":  "",
+        "ttsEn":  "Please fold your baby stroller",
+        "audioFile":  "audio/announcements/18.wav"
+    },
+    {
+        "code":  19,
+        "titleTc":  "輪椅上落",
+        "titleSc":  "輪椅上落",
+        "titleEn":  "Wheelchair boarding and alighting",
+        "ttsTc":  "輪椅上落",
+        "ttsSc":  "",
+        "ttsEn":  "Wheelchair boarding and alighting",
+        "audioFile":  "audio/announcements/19.wav"
+    },
+    {
+        "code":  20,
+        "titleTc":  "配戴安全帶",
+        "titleSc":  "配戴安全帶",
+        "titleEn":  "Please fasten your seat belt",
+        "ttsTc":  "配戴安全帶",
+        "ttsSc":  "",
+        "ttsEn":  "Please fasten your seat belt",
+        "audioFile":  "audio/announcements/20.wav"
+    },
+    {
+        "code":  21,
+        "titleTc":  "短途分段收費拍卡",
+        "titleSc":  "短途分段收費拍卡",
+        "titleEn":  "Please tap your card for short-haul section fare",
+        "ttsTc":  "短途分段收費拍卡",
+        "ttsSc":  "",
+        "ttsEn":  "Please tap your card for short-haul section fare",
+        "audioFile":  "audio/announcements/21.wav"
+    },
+    {
+        "code":  22,
+        "titleTc":  "旺角為終點站",
+        "titleSc":  "旺角為終點站",
+        "titleEn":  "Mong Kok is the terminus",
+        "ttsTc":  "旺角為終點站",
+        "ttsSc":  "",
+        "ttsEn":  "Mong Kok is the terminus",
+        "audioFile":  "audio/announcements/22.wav"
+    },
+    {
+        "code":  23,
+        "titleTc":  "銅鑼灣為終點站",
+        "titleSc":  "銅鑼灣為終點站",
+        "titleEn":  "Causeway Bay is the terminus",
+        "ttsTc":  "銅鑼灣為終點站",
+        "ttsSc":  "",
+        "ttsEn":  "Causeway Bay is the terminus",
+        "audioFile":  "audio/announcements/23.wav"
+    },
+    {
+        "code":  24,
+        "titleTc":  "金鐘為終點站",
+        "titleSc":  "金鐘為終點站",
+        "titleEn":  "Admiralty is the terminus",
+        "ttsTc":  "金鐘為終點站",
+        "ttsSc":  "",
+        "ttsEn":  "Admiralty is the terminus",
+        "audioFile":  "audio/announcements/24.wav"
+    },
+    {
+        "code":  25,
+        "titleTc":  "中環為終點站",
+        "titleSc":  "中環為終點站",
+        "titleEn":  "Central is the terminus",
+        "ttsTc":  "中環為終點站",
+        "ttsSc":  "",
+        "ttsEn":  "Central is the terminus",
+        "audioFile":  "audio/announcements/25.wav"
+    },
+    {
+        "code":  26,
+        "titleTc":  "不經環翠道",
+        "titleSc":  "不經環翠道",
+        "titleEn":  "Omit Wan Tsui Road",
+        "ttsTc":  "不經環翠道",
+        "ttsSc":  "",
+        "ttsEn":  "Omit Wan Tsui Road",
+        "audioFile":  "audio/announcements/26.wav"
+    },
+    {
+        "code":  27,
+        "titleTc":  "-報站測試-",
+        "titleSc":  "-報站測試-",
+        "titleEn":  "Announcement Test",
+        "ttsTc":  "",
+        "ttsSc":  "",
+        "ttsEn":  "Announcement Test",
+        "audioFile":  "audio/announcements/27.wav"
+    },
+    {
+        "code":  28,
+        "titleTc":  "稍作停留",
+        "titleSc":  "稍作停留",
+        "titleEn":  "Short pause",
+        "ttsTc":  "稍作停留",
+        "ttsSc":  "",
+        "ttsEn":  "Short pause",
+        "audioFile":  "audio/announcements/28.wav"
+    },
+    {
+        "code":  29,
+        "titleTc":  "開車緊握扶手",
+        "titleSc":  "開車緊握扶手",
+        "titleEn":  "Hold the handrail while the bus is moving",
+        "ttsTc":  "開車緊握扶手",
+        "ttsSc":  "",
+        "ttsEn":  "Hold the handrail while the bus is moving",
+        "audioFile":  "audio/announcements/29.wav"
+    },
+    {
+        "code":  30,
+        "titleTc":  "請勿走動",
+        "titleSc":  "請勿走動",
+        "titleEn":  "Please do not walk around",
+        "ttsTc":  "請勿走動",
+        "ttsSc":  "",
+        "ttsEn":  "Please do not walk around",
+        "audioFile":  "audio/announcements/30.wav"
+    },
+    {
+        "code":  31,
+        "titleTc":  "深圳灣屬禁區",
+        "titleSc":  "深圳灣屬禁區",
+        "titleEn":  "Shenzhen Bay Port is a closed area",
+        "ttsTc":  "深圳灣屬禁區",
+        "ttsSc":  "",
+        "ttsEn":  "Shenzhen Bay Port is a closed area",
+        "audioFile":  "audio/announcements/31.wav"
+    },
+    {
+        "code":  32,
+        "titleTc":  "小心看管財物",
+        "titleSc":  "小心看管財物",
+        "titleEn":  "Please take care of your personal belongings",
+        "ttsTc":  "小心看管財物",
+        "ttsSc":  "",
+        "ttsEn":  "Please take care of your personal belongings",
+        "audioFile":  "audio/announcements/32.wav"
+    },
+    {
+        "code":  33,
+        "titleTc":  "看管行李停定離開",
+        "titleSc":  "看管行李停定離開",
+        "titleEn":  "Look after your luggage and leave only after the bus stops",
+        "ttsTc":  "看管行李停定離開",
+        "ttsSc":  "",
+        "ttsEn":  "Look after your luggage and leave only after the bus stops",
+        "audioFile":  "audio/announcements/33.wav"
+    },
+    {
+        "code":  34,
+        "titleTc":  "車門即將關上",
+        "titleSc":  "車門即將關上",
+        "titleEn":  "Doors are closing",
+        "ttsTc":  "車門即將關上",
+        "ttsSc":  "",
+        "ttsEn":  "Doors are closing",
+        "audioFile":  "audio/announcements/34.wav"
+    },
+    {
+        "code":  35,
+        "titleTc":  "放好行李箱",
+        "titleSc":  "放好行李箱",
+        "titleEn":  "Please place your suitcase properly",
+        "ttsTc":  "放好行李箱",
+        "ttsSc":  "",
+        "ttsEn":  "Please place your suitcase properly",
+        "audioFile":  "audio/announcements/35.wav"
+    },
+    {
+        "code":  36,
+        "titleTc":  "林士街為終點站",
+        "titleSc":  "林士街為終點站",
+        "titleEn":  "Rumsey Street is the terminus",
+        "ttsTc":  "林士街為終點站",
+        "ttsSc":  "",
+        "ttsEn":  "Rumsey Street is the terminus",
+        "audioFile":  "audio/announcements/36.wav"
+    },
+    {
+        "code":  37,
+        "titleTc":  "經英皇道不經東廊",
+        "titleSc":  "經英皇道不經東廊",
+        "titleEn":  "Via King\u0027s Road, omit Island Eastern Corridor",
+        "ttsTc":  "經英皇道不經東廊",
+        "ttsSc":  "",
+        "ttsEn":  "Via King\u0027s Road, omit Island Eastern Corridor",
+        "audioFile":  "audio/announcements/37.wav"
+    },
+    {
+        "code":  38,
+        "titleTc":  "經紅隧往港島",
+        "titleSc":  "經紅隧往港島",
+        "titleEn":  "Via Cross-Harbour Tunnel to Hong Kong Island",
+        "ttsTc":  "經紅隧往港島",
+        "ttsSc":  "",
+        "ttsEn":  "Via Cross-Harbour Tunnel to Hong Kong Island",
+        "audioFile":  "audio/announcements/38.wav"
+    },
+    {
+        "code":  39,
+        "titleTc":  "到灣仔再往上環",
+        "titleSc":  "到灣仔再往上環",
+        "titleEn":  "To Wan Chai then Sheung Wan",
+        "ttsTc":  "到灣仔再往上環",
+        "ttsSc":  "",
+        "ttsEn":  "To Wan Chai then Sheung Wan",
+        "audioFile":  "audio/announcements/39.wav"
+    },
+    {
+        "code":  40,
+        "titleTc":  "先到金鐘再往上環",
+        "titleSc":  "先到金鐘再往上環",
+        "titleEn":  "To Admiralty first then Sheung Wan",
+        "ttsTc":  "先到金鐘再往上環",
+        "ttsSc":  "",
+        "ttsEn":  "To Admiralty first then Sheung Wan",
+        "audioFile":  "audio/announcements/40.wav"
+    },
+    {
+        "code":  41,
+        "titleTc":  "不經上環請轉車",
+        "titleSc":  "不經上環請轉車",
+        "titleEn":  "Omit Sheung Wan, please interchange",
+        "ttsTc":  "不經上環請轉車",
+        "ttsSc":  "",
+        "ttsEn":  "Omit Sheung Wan, please interchange",
+        "audioFile":  "audio/announcements/41.wav"
+    },
+    {
+        "code":  42,
+        "titleTc":  "灣仔軒尼詩道終點",
+        "titleSc":  "灣仔軒尼詩道終點",
+        "titleEn":  "Hennessy Road Wan Chai is the terminus",
+        "ttsTc":  "灣仔軒尼詩道終點",
+        "ttsSc":  "",
+        "ttsEn":  "Hennessy Road Wan Chai is the terminus",
+        "audioFile":  "audio/announcements/42.wav"
+    },
+    {
+        "code":  43,
+        "titleTc":  "不停佐敦油麻地",
+        "titleSc":  "不停佐敦油麻地",
+        "titleEn":  "Non-stop at Jordan and Yau Ma Tei",
+        "ttsTc":  "不停佐敦油麻地",
+        "ttsSc":  "",
+        "ttsEn":  "Non-stop at Jordan and Yau Ma Tei",
+        "audioFile":  "audio/announcements/43.wav"
+    },
+    {
+        "code":  44,
+        "titleTc":  "旺角為終點站",
+        "titleSc":  "旺角為終點站",
+        "titleEn":  "Mong Kok is the terminus",
+        "ttsTc":  "旺角為終點站",
+        "ttsSc":  "",
+        "ttsEn":  "Mong Kok is the terminus",
+        "audioFile":  "audio/announcements/44.wav"
+    },
+    {
+        "code":  45,
+        "titleTc":  "紅隧下一站太子",
+        "titleSc":  "紅隧下一站太子",
+        "titleEn":  "Next stop after Cross-Harbour Tunnel is Prince Edward",
+        "ttsTc":  "紅隧下一站太子",
+        "ttsSc":  "",
+        "ttsEn":  "Next stop after Cross-Harbour Tunnel is Prince Edward",
+        "audioFile":  "audio/announcements/45.wav"
+    },
+    {
+        "code":  46,
+        "titleTc":  "T2 已啟用",
+        "titleSc":  "T2 已啟用",
+        "titleEn":  "Terminal 2 is now open",
+        "ttsTc":  "T2 已啟用",
+        "ttsSc":  "",
+        "ttsEn":  "Terminal 2 is now open",
+        "audioFile":  "audio/announcements/46.wav"
+    },
+    {
+        "code":  47,
+        "titleTc":  "往港珠澳留在車上",
+        "titleSc":  "往港珠澳留在車上",
+        "titleEn":  "Passengers to HZMB Port please remain on board",
+        "ttsTc":  "往港珠澳留在車上",
+        "ttsSc":  "",
+        "ttsEn":  "Passengers to HZMB Port please remain on board",
+        "audioFile":  "audio/announcements/47.wav"
+    },
+    {
+        "code":  48,
+        "titleTc":  "循環線乘搭限制",
+        "titleSc":  "循環線乘搭限制",
+        "titleEn":  "Circular route boarding restriction",
+        "ttsTc":  "循環線乘搭限制",
+        "ttsSc":  "",
+        "ttsEn":  "Circular route boarding restriction",
+        "audioFile":  "audio/announcements/48.wav"
+    },
+    {
+        "code":  49,
+        "titleTc":  "公司宣傳影片",
+        "titleSc":  "公司宣傳影片",
+        "titleEn":  "Company promotional video",
+        "ttsTc":  "公司宣傳影片",
+        "ttsSc":  "",
+        "ttsEn":  "Company promotional video",
+        "audioFile":  "audio/announcements/49.wav"
+    },
+    {
+        "code":  50,
+        "titleTc":  "觀光城巴影片",
+        "titleSc":  "觀光城巴影片",
+        "titleEn":  "Citybus Sightseeing video",
+        "ttsTc":  "觀光城巴影片",
+        "ttsSc":  "",
+        "ttsEn":  "Citybus Sightseeing video",
+        "audioFile":  "audio/announcements/50.wav"
+    },
+    {
+        "code":  51,
+        "titleTc":  "開篷勿伸出欄外",
+        "titleSc":  "開篷勿伸出欄外",
+        "titleEn":  "Do not lean out of the railing on open-top bus",
+        "ttsTc":  "開篷勿伸出欄外",
+        "ttsSc":  "",
+        "ttsEn":  "Do not lean out of the railing on open-top bus",
+        "audioFile":  "audio/announcements/51.wav"
+    },
+    {
+        "code":  52,
+        "titleTc":  "回程車資或一天票",
+        "titleSc":  "回程車資或一天票",
+        "titleEn":  "Return fare or Day Pass",
+        "ttsTc":  "回程車資或一天票",
+        "ttsSc":  "",
+        "ttsEn":  "Return fare or Day Pass",
+        "audioFile":  "audio/announcements/52.wav"
+    },
+    {
+        "code":  53,
+        "titleTc":  "開篷收起雨傘",
+        "titleSc":  "備用",
+        "titleEn":  "Spare",
+        "ttsTc":  "",
+        "ttsSc":  "",
+        "ttsEn":  "Spare",
+        "audioFile":  "audio/announcements/53.wav"
+    },
+    {
+        "code":  54,
+        "titleTc":  "事故",
+        "titleSc":  "事故",
+        "titleEn":  "Incident",
+        "ttsTc":  "事故",
+        "ttsSc":  "",
+        "ttsEn":  "Incident",
+        "audioFile":  "audio/announcements/54.wav"
+    }
 ]

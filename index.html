@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
@@ -588,7 +588,7 @@ function esc(v) {
     .replace(/"/g, '&quot;');
 }
 
-function showToast(msg) {
+function showToast(msg) { return; // disabled
   const el = document.getElementById('toastBox');
   if (!el) return;
   el.textContent = msg;
@@ -4155,22 +4155,40 @@ function renderAnnounceView(vp, bar) {
   if (state.announcePage < 0) state.announcePage = 0;
 
   const slice = filtered.slice(state.announcePage * visibleRows, (state.announcePage + 1) * visibleRows);
-  const rowBg = th.dark ? 'bg-[#3b3a36] text-white border-[#52504a]' : 'bg-white text-zinc-900 border-zinc-400';
+  const playingItem = state.playingAnnCode
+    ? state.announcements.find(a => String(a.code) === String(state.playingAnnCode))
+    : null;
+  const playingTitle = playingItem
+    ? (state.lang === 'en' ? (playingItem.titleEn || playingItem.titleTc) : (playingItem.titleTc || playingItem.titleEn))
+    : '';
+  const rowBg = 'bg-[#f4f7fb] text-[#0b2350] border-slate-300';
 
   vp.innerHTML = `
-    <!-- 淺紫藍「播放特別訊息」實機標題列 -->
-    <div class="px-3 py-2 bg-[#d4dcff] text-black border-b border-zinc-500 flex items-center justify-between gap-2 shrink-0">
-      <span class="font-black text-[15px]">${state.lang === 'en' ? 'Special Announcements' : '播放特別訊息'}</span>
-      <div class="flex items-center gap-1.5">
-        <span id="annCountdownText" class="text-xs font-black text-[#0057d8]">${state.annInputCode ? '#' + esc(state.annInputCode) : ''}</span>
-        ${state.annInputCode ? `<button id="btnAnnClearCode" class="px-2 py-0.5 rounded bg-[#0074f0] text-white text-[11px] font-black">⌫</button>` : `<span class="text-xs font-bold text-zinc-600">${state.announcePage + 1} / ${totalPages}</span>`}
+    <!-- 實機 LECIP 頂部「正在播放」或標題列 -->
+    ${playingItem ? `
+      <div class="bg-[#a9c8f0] text-[#0b2350] border-b border-slate-400 flex items-stretch shrink-0 min-h-[58px]">
+        <div class="flex-1 px-3 py-1.5 flex flex-col justify-center min-w-0">
+          <div class="text-[12px] font-bold text-[#1e3a6d] leading-tight">${state.lang === 'en' ? 'Now Playing' : '正在播放'}</div>
+          <div class="text-[16px] font-black truncate mt-0.5">${esc(playingItem.code)}. ${esc(playingTitle)}</div>
+        </div>
+        <button id="btnAnnTopStop" class="w-[72px] shrink-0 bg-[#e51c23] active:brightness-90 flex items-center justify-center">
+          <span class="w-7 h-7 rounded-[3px] bg-white block"></span>
+        </button>
       </div>
-    </div>
+    ` : `
+      <div class="px-3 py-2 bg-[#a9c8f0] text-[#0b2350] border-b border-slate-400 flex items-center justify-between gap-2 shrink-0">
+        <span class="font-black text-[15px]">${state.lang === 'en' ? 'Special Announcements' : '播放特別訊息'}</span>
+        <div class="flex items-center gap-1.5">
+          <span id="annCountdownText" class="text-xs font-black text-[#0039a6]">${state.annInputCode ? '#' + esc(state.annInputCode) : ''}</span>
+          ${state.annInputCode ? `<button id="btnAnnClearCode" class="px-2 py-0.5 rounded bg-[#0074f0] text-white text-[11px] font-black">⌫</button>` : `<span class="text-xs font-bold text-[#1e3a6d]">${state.announcePage + 1} / ${totalPages}</span>`}
+        </div>
+      </div>
+    `}
 
-    <!-- 特別訊息列表（無鍵盤 5 行／展開鍵盤 3 行） -->
-    <div class="flex-1 flex flex-col overflow-hidden">
+    <!-- 實機風格特別訊息列表 -->
+    <div class="flex-1 flex flex-col overflow-hidden bg-[#f4f7fb]">
       ${slice.length === 0 ? `
-        <div class="flex-1 flex flex-col items-center justify-center ${th.muted} text-sm font-bold gap-2">
+        <div class="flex-1 flex flex-col items-center justify-center text-slate-600 text-sm font-bold gap-2">
           <div>找不到編號「${esc(state.annInputCode)}」的特別訊息</div>
           <button id="btnAnnResetEmpty" class="px-3 py-1.5 rounded-lg bg-[#0074f0] text-white text-xs font-black">清除編號</button>
         </div>
@@ -4179,15 +4197,18 @@ function renderAnnounceView(vp, bar) {
         const title = state.lang === 'en' ? (item.titleEn || item.titleTc) : (item.titleTc || item.titleEn);
         const isPlaying = state.playingAnnCode === code;
         return `
-          <div class="flex-1 flex items-stretch border-b ${rowBg}">
+          <div class="flex-1 flex items-stretch border-b ${isPlaying ? 'bg-[#0039a6] text-white border-[#002b7f]' : rowBg}">
             <div class="flex-1 px-4 flex items-center gap-3 min-w-0">
-              <span class="text-xl font-black shrink-0 w-9">${esc(code)}.</span>
+              ${isPlaying
+                ? '<svg class="w-6 h-6 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'
+                : `<span class="text-xl font-black shrink-0 w-9">${esc(code)}.</span>`
+              }
               <span class="text-lg font-extrabold truncate">${esc(title)}</span>
             </div>
-            <button data-acode="${esc(code)}" class="play-ann-btn w-[72px] shrink-0 flex items-center justify-center ${isPlaying ? 'bg-[#e51c23]' : 'bg-[#00e600]'} active:brightness-90">
+            <button data-acode="${esc(code)}" class="play-ann-btn w-[72px] shrink-0 flex items-center justify-center ${isPlaying ? 'bg-[#0039a6]' : 'bg-[#00e600]'} active:brightness-90">
               ${isPlaying
-                ? '<span class="w-7 h-7 rounded-[3px] bg-black block"></span>'
-                : '<svg class="w-8 h-8 text-black" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'
+                ? '<span class="w-11 h-11 rounded-full bg-white flex items-center justify-center"><span class="w-7 h-7 rounded-full border-[4px] border-[#e51c23] flex items-center justify-center"><span class="w-3.5 h-3.5 bg-[#e51c23] rounded-[1px] block"></span></span></span>'
+                : '<svg class="w-7 h-7 text-[#0b3d0b]" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>'
               }
             </button>
           </div>
@@ -4214,6 +4235,15 @@ function renderAnnounceView(vp, bar) {
     </button>
   `;
 
+  const topStopBtn = document.getElementById('btnAnnTopStop');
+  if (topStopBtn) {
+    topStopBtn.onclick = () => {
+      clearAnnAutoPlayTimers();
+      stopAllAudio();
+      renderMain();
+    };
+  }
+
   vp.querySelectorAll('.play-ann-btn').forEach(btn => {
     btn.onclick = () => {
       clearAnnAutoPlayTimers();
@@ -4221,7 +4251,6 @@ function renderAnnounceView(vp, bar) {
       if (state.playingAnnCode === code) {
         stopAllAudio();
         renderMain();
-        showToast('已中止播放特別訊息');
         return;
       }
       const item = state.announcements.find(a => String(a.code) === code);
@@ -4231,7 +4260,6 @@ function renderAnnounceView(vp, bar) {
       }
     };
   });
-
   const clrBtn = document.getElementById('btnAnnClearCode');
   if (clrBtn) clrBtn.onclick = () => {
     clearAnnAutoPlayTimers();
