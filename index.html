@@ -847,7 +847,7 @@ function stopAllAudio() {
   if (typeof stopBootLecipTestAudio === 'function') stopBootLecipTestAudio();
   _audioStopNonce++;
   audioPlaySeqId++;
-  state.playingAnnCode = '';
+  if (window._keepAnnCodeOnce) { window._keepAnnCodeOnce = false; } else { state.playingAnnCode = ''; }
   if (currentAudio) {
     try { currentAudio.pause(); } catch (_) {}
     currentAudio = null;
@@ -1087,6 +1087,7 @@ async function playSpecialAnnouncementByItem(item) {
   if (!item) return;
   const code = String(item.code ?? '');
   state.playingAnnCode = code;
+  window._keepAnnCodeOnce = true;
   if (state.currentTab === 'announce') renderMain();
   showToast(`播放特別訊息 #${code}`);
 
