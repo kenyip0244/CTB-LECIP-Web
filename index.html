@@ -4161,14 +4161,17 @@ function renderAnnounceView(vp, bar) {
   const playingTitle = playingItem
     ? (state.lang === 'en' ? (playingItem.titleEn || playingItem.titleTc) : (playingItem.titleTc || playingItem.titleEn))
     : '';
-  const rowBg = 'bg-[#f4f7fb] text-[#0b2350] border-slate-300';
+  const hdrBg = th.dark ? 'bg-[#1e3a5f] text-white border-slate-600' : 'bg-[#a9c8f0] text-[#0b2350] border-slate-400';
+  const hdrSub = th.dark ? 'text-blue-200' : 'text-[#1e3a6d]';
+  const listBg = th.dark ? 'bg-[#3b3a36]' : 'bg-[#f4f7fb]';
+  const rowBg = th.dark ? 'bg-[#3b3a36] text-white border-[#52504a]' : 'bg-[#f4f7fb] text-[#0b2350] border-slate-300';
 
   vp.innerHTML = `
-    <!-- 實機 LECIP 頂部「正在播放」或標題列 -->
+    <!-- 實機 LECIP 頂部「正在播放」或標題列（支援深淺色模式） -->
     ${playingItem ? `
-      <div class="bg-[#a9c8f0] text-[#0b2350] border-b border-slate-400 flex items-stretch shrink-0 min-h-[58px]">
+      <div class="${hdrBg} border-b flex items-stretch shrink-0 min-h-[58px]">
         <div class="flex-1 px-3 py-1.5 flex flex-col justify-center min-w-0">
-          <div class="text-[12px] font-bold text-[#1e3a6d] leading-tight">${state.lang === 'en' ? 'Now Playing' : '正在播放'}</div>
+          <div class="text-[12px] font-bold ${hdrSub} leading-tight">${state.lang === 'en' ? 'Now Playing' : '正在播放'}</div>
           <div class="text-[16px] font-black truncate mt-0.5">${esc(playingItem.code)}. ${esc(playingTitle)}</div>
         </div>
         <button id="btnAnnTopStop" class="w-[72px] shrink-0 bg-[#e51c23] active:brightness-90 flex items-center justify-center">
@@ -4176,19 +4179,19 @@ function renderAnnounceView(vp, bar) {
         </button>
       </div>
     ` : `
-      <div class="px-3 py-2 bg-[#a9c8f0] text-[#0b2350] border-b border-slate-400 flex items-center justify-between gap-2 shrink-0">
+      <div class="px-3 py-2 ${hdrBg} border-b flex items-center justify-between gap-2 shrink-0">
         <span class="font-black text-[15px]">${state.lang === 'en' ? 'Special Announcements' : '播放特別訊息'}</span>
         <div class="flex items-center gap-1.5">
-          <span id="annCountdownText" class="text-xs font-black text-[#0039a6]">${state.annInputCode ? '#' + esc(state.annInputCode) : ''}</span>
-          ${state.annInputCode ? `<button id="btnAnnClearCode" class="px-2 py-0.5 rounded bg-[#0074f0] text-white text-[11px] font-black">⌫</button>` : `<span class="text-xs font-bold text-[#1e3a6d]">${state.announcePage + 1} / ${totalPages}</span>`}
+          <span id="annCountdownText" class="text-xs font-black ${th.dark ? 'text-amber-300' : 'text-[#0039a6]'}">${state.annInputCode ? '#' + esc(state.annInputCode) : ''}</span>
+          ${state.annInputCode ? `<button id="btnAnnClearCode" class="px-2 py-0.5 rounded bg-[#0074f0] text-white text-[11px] font-black">⌫</button>` : `<span class="text-xs font-bold ${hdrSub}">${state.announcePage + 1} / ${totalPages}</span>`}
         </div>
       </div>
     `}
 
     <!-- 實機風格特別訊息列表 -->
-    <div class="flex-1 flex flex-col overflow-hidden bg-[#f4f7fb]">
+    <div class="flex-1 flex flex-col overflow-hidden ${listBg}">
       ${slice.length === 0 ? `
-        <div class="flex-1 flex flex-col items-center justify-center text-slate-600 text-sm font-bold gap-2">
+        <div class="flex-1 flex flex-col items-center justify-center ${th.muted} text-sm font-bold gap-2">
           <div>找不到編號「${esc(state.annInputCode)}」的特別訊息</div>
           <button id="btnAnnResetEmpty" class="px-3 py-1.5 rounded-lg bg-[#0074f0] text-white text-xs font-black">清除編號</button>
         </div>
@@ -4220,7 +4223,6 @@ function renderAnnounceView(vp, bar) {
     <!-- 實機內嵌 2×5 藍色鍵盤 -->
     ${state.annKbOpen ? renderLecipInlineKeypadHtml(null) : ''}
   `;
-
   const canPrev = state.announcePage > 0;
   const canNext = state.announcePage < totalPages - 1;
   bar.className = 'grid grid-cols-5 gap-1 p-1 bg-black border-t border-zinc-800 shrink-0';
