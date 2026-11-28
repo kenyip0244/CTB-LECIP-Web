@@ -4210,7 +4210,7 @@ function renderAnnounceView(vp, bar) {
             </div>
             <button data-acode="${esc(code)}" class="play-ann-btn w-[72px] shrink-0 flex items-center justify-center ${isPlaying ? 'bg-[#0039a6]' : 'bg-[#00e600]'} active:brightness-90">
               ${isPlaying
-                ? '<span class="w-11 h-11 rounded-full bg-white flex items-center justify-center"><span class="w-7 h-7 rounded-full border-[4px] border-[#e51c23] flex items-center justify-center"><span class="w-3.5 h-3.5 bg-[#e51c23] rounded-[1px] block"></span></span></span>'
+                ? '<span id="annProgressRing" class="w-11 h-11 rounded-full flex items-center justify-center" style="background:conic-gradient(#ffffff 0%, #e51c23 0)"><span class="w-7 h-7 rounded-full bg-white flex items-center justify-center"><span class="w-3.5 h-3.5 bg-[#e51c23] rounded-[1px] block"></span></span></span>'
                 : '<svg class="w-7 h-7 text-[#0b3d0b]" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>'
               }
             </button>
@@ -5956,6 +5956,33 @@ runBootSequence(false);
   }
 })();
 // === LECIP LONG-GAP & INTERRUPT REPLAY END ===
+</script>
+<script>
+(function initAnnProgressRing() {
+  if (window._annRingPatched) return;
+  window._annRingPatched = true;
+  let activeMedia = null;
+  let rafId = 0;
+
+  function tickRing() {
+    const ring = document.getElementById('annProgressRing');
+    if (ring && activeMedia && Number.isFinite(activeMedia.duration) && activeMedia.duration > 0) {
+      const pct = Math.max(0, Math.min(100, (activeMedia.currentTime / activeMedia.duration) * 100));
+      ring.style.background = `conic-gradient(#ffffff ${pct.toFixed(2)}%, #e51c23 0)`;
+    }
+    if (activeMedia && !activeMedia.paused && !activeMedia.ended) {
+      rafId = requestAnimationFrame(tickRing);
+    }
+  }
+
+  const origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (...args) {
+    activeMedia = this;
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tickRing);
+    return origPlay.apply(this, args);
+  };
+})();
 </script>
 </body>
 </html>
