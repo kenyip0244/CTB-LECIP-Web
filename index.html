@@ -5190,7 +5190,7 @@ function openKeypad() {
 async function fetchInitialLightData() {
   const [rRes, aRes] = await Promise.all([
     fetch('./data/routes.json'),
-    fetch('./data/announcements.json')
+    fetch(`./data/announcements.json?v=${Date.now()}`)
   ]);
   const routes = await rRes.json();
   const anns = await aRes.json();
