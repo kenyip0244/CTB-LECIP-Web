@@ -6437,5 +6437,89 @@ runBootSequence(false);
 })();
 </script>
 <!-- === REAL HARDWARE BEZEL END === -->
+<!-- === ANDROID LEGACY AUTOFIT START === -->
+<style>
+  html.android-legacy-fit,
+  html.android-legacy-fit body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    background: #000 !important;
+  }
+  #legacyFitRoot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #000;
+  }
+  #legacyFitRoot > * {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+</style>
+<script>
+(function initAndroidLegacyAutoFit() {
+  if (window._androidLegacyFitInit) return;
+  window._androidLegacyFitInit = true;
+
+  var uaMatch = (navigator.userAgent || '').match(/Android\s+(\d+)/i);
+  if (!uaMatch || parseInt(uaMatch[1], 10) > 7) return;
+
+  document.documentElement.classList.add('android-legacy-fit');
+
+  function setupLegacyFit() {
+    var root = document.getElementById('legacyFitRoot');
+    if (!root) {
+      var children = Array.from(document.body.children).filter(function (el) {
+        return el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && el.id !== 'legacyFitRoot';
+      });
+      if (!children.length) return;
+      root = document.createElement('div');
+      root.id = 'legacyFitRoot';
+      children.forEach(function (el) { root.appendChild(el); });
+      document.body.insertBefore(root, document.body.firstChild);
+    }
+
+    function applyFit() {
+      var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+
+      // 基準最小闊度 380px、最小高度 700px，確保所有按鈕同下三站完全唔重疊
+      var scale = Math.min(vw / 380, vh / 700, 1);
+      var virtualW = vw / scale;
+      var virtualH = vh / scale;
+
+      root.style.width = virtualW.toFixed(2) + 'px';
+      root.style.height = virtualH.toFixed(2) + 'px';
+      root.style.transform = 'scale(' + scale.toFixed(5) + ')';
+      root.style.webkitTransform = 'scale(' + scale.toFixed(5) + ')';
+    }
+
+    applyFit();
+    window.addEventListener('resize', applyFit);
+    window.addEventListener('orientationchange', function () {
+      setTimeout(applyFit, 150);
+    });
+    setTimeout(applyFit, 300);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupLegacyFit);
+  } else {
+    setupLegacyFit();
+  }
+})();
+</script>
+<!-- === ANDROID LEGACY AUTOFIT END === -->
 </body>
 </html>
