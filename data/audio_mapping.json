@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-28T13:47:39.120Z",
+  "updatedAt": "2026-11-29T15:04:41.892Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -30249,7 +30249,7 @@
         "82-小西灣 (藍灣半島)-2"
       ],
       "note": "82 往 小西灣 (藍灣半島)（ISR 自動配對）",
-      "updatedAt": "2026-11-28T02:13:31.395Z",
+      "updatedAt": "2026-11-29T15:03:23.210Z",
       "updatedBy": "Ken"
     },
     {
@@ -30262,7 +30262,7 @@
         "85-小西灣 (藍灣半島)-3"
       ],
       "note": "85 往 小西灣 (藍灣半島)（ISR 自動配對）",
-      "updatedAt": "2026-11-28T02:13:31.395Z",
+      "updatedAt": "2026-11-29T15:03:23.210Z",
       "updatedBy": "Ken"
     },
     {
@@ -30467,6 +30467,17 @@
       ],
       "note": "N21 往 機場 (地面運輸中心)（GTC 自動配對）",
       "updatedAt": "2026-11-26T09:51:31.990Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/NA21_HFR.mp3",
+      "scope": "trips",
+      "routes": [],
+      "tripNames": [
+        "NA21-港珠澳大橋香港口岸-1"
+      ],
+      "note": "",
+      "updatedAt": "2026-11-29T15:03:32.040Z",
       "updatedBy": "Ken"
     },
     {
@@ -30853,7 +30864,6 @@
       "tripNames": [
         "A10-機場 (地面運輸中心)-1",
         "A11-機場 (地面運輸中心)-1",
-        "A17-機場 (地面運輸中心)-1",
         "A20-機場 (地面運輸中心)-1",
         "A21-機場 (地面運輸中心)-1",
         "A22-機場 (地面運輸中心)-1",
@@ -30863,7 +30873,7 @@
         "A28-去程-2"
       ],
       "note": "",
-      "updatedAt": "2026-11-24T15:36:27.220Z",
+      "updatedAt": "2026-11-25T15:22:26.316Z",
       "updatedBy": "Ken"
     },
     {
@@ -30901,118 +30911,7 @@
       "updatedBy": "Ken"
     }
   ],
-  "specialBroadcasts": [
-    {
-      "audioPath": "audio/stops/H2 arr STF.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "360"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T10:10:20.738Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/H2K_return.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "219",
-        "1331",
-        "10000065",
-        "10000140",
-        "7041",
-        "4025",
-        "1279",
-        "10000344",
-        "9015"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2K"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T11:14:33.851Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/H2K arr STF.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "360"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2K"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "中環碼頭 - 天星小輪",
-      "lat": 22.286702,
-      "lng": 114.160186,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T11:29:08.596Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/CTB Peak route.mp3",
-      "kind": "location",
-      "stopIds": [],
-      "routeMode": "all",
-      "routes": [],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": 22.353567,
-      "lng": 114.082492,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-28T13:01:36.912Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/+Approaching Airport.mp3",
-      "kind": "location",
-      "stopIds": [],
-      "routeMode": "all",
-      "routes": [],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": 22.29273,
-      "lng": 113.938648,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-28T13:26:32.798Z",
-      "updatedBy": "Ken"
-    }
-  ],
+  "specialBroadcasts": [],
   "tripNames": {
     "73|I|1": {
       "bound": "I",
@@ -31058,7 +30957,6 @@
     },
     "973|O|SP-1000236-1": {
       "bound": "O",
-      "customSeqNo": "",
       "defaultName": "973-赤柱村-2",
       "deleted": false,
       "destTc": "赤柱村",
@@ -31075,11 +30973,11 @@
       "tripType": "custom",
       "updatedAt": "2026-11-25T14:23:07.065Z",
       "updatedBy": "Ken",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "973|O|SP-1667-1": {
       "bound": "O",
-      "customSeqNo": "",
       "defaultName": "973-赤柱村-3",
       "deleted": false,
       "destTc": "赤柱村",
@@ -31096,11 +30994,11 @@
       "tripType": "custom",
       "updatedAt": "2026-11-25T14:23:17.605Z",
       "updatedBy": "Ken",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "973|O|SP-8477-1": {
       "bound": "O",
-      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -31413,11 +31311,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-25T15:20:22.380Z",
       "updatedBy": "Ken",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "973|I|1": {
       "bound": "I",
-      "customSeqNo": "",
       "defaultName": "973-尖沙咀 (麼地道)-2",
       "deleted": false,
       "destTc": "尖沙咀 (麼地道)",
@@ -31434,11 +31332,11 @@
       "tripType": "custom",
       "updatedAt": "2026-11-25T14:22:19.040Z",
       "updatedBy": "Ken",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "973|I|SP-1000236-2": {
       "bound": "I",
-      "customSeqNo": "",
       "defaultName": "973-尖沙咀 (麼地道)-3",
       "deleted": false,
       "destTc": "尖沙咀 (麼地道)",
@@ -31455,11 +31353,11 @@
       "tripType": "custom",
       "updatedAt": "2026-11-25T14:22:40.751Z",
       "updatedBy": "Ken",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "973|I|SP-1667-2": {
       "bound": "I",
-      "customSeqNo": "",
       "defaultName": "973-尖沙咀 (麼地道)-4",
       "deleted": false,
       "destTc": "尖沙咀 (麼地道)",
@@ -31476,7 +31374,8 @@
       "tripType": "custom",
       "updatedAt": "2026-11-25T14:22:52.064Z",
       "updatedBy": "Ken",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "A17|O|1": {
       "bound": "O",
@@ -31575,7 +31474,6 @@
     },
     "A12|O|1": {
       "bound": "O",
-      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -31822,7 +31720,8 @@
       "tripType": "custom",
       "updatedAt": "2026-11-25T14:25:42.551Z",
       "updatedBy": "Ken",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "A12|I|1": {
       "bound": "I",
