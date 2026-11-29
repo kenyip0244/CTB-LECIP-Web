@@ -6555,5 +6555,34 @@ runBootSequence(false);
 })();
 </script>
 <!-- === ANDROID LEGACY AUTOFIT END === -->
+<!-- === MATTE SCREEN EFFECT START === -->
+<style>
+  /* 徹底裁走外殼四角殘餘白邊 */
+  html.lecip-bezel-on #lecipBezelStage {
+    border-radius: 7.5% / 4.5% !important;
+    overflow: hidden !important;
+  }
+  html.lecip-bezel-on #lecipBezelBg {
+    transform: scale(1.025);
+  }
+  /* 螢幕內凹陰影 + 磨砂防反光質感層 */
+  html.lecip-bezel-on #lecipScreenSlot {
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85), inset 0 2px 4px rgba(0, 0, 0, 0.7);
+  }
+  html.lecip-bezel-on #lecipScreenSlot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background-image:
+      linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 38%, rgba(0,0,0,0.04) 65%, rgba(255,255,255,0.06) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 120px 120px;
+    mix-blend-mode: screen;
+    opacity: 0.75;
+  }
+</style>
+<!-- === MATTE SCREEN EFFECT END === -->
 </body>
 </html>
