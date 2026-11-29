@@ -6234,6 +6234,8 @@ runBootSequence(false);
     user-select: none;
     -webkit-user-select: none;
     flex-shrink: 0;
+    border-radius: 6% / 3.5%;
+    overflow: hidden;
   }
   html:not(.lecip-bezel-on) #lecipBezelStage {
     width: 100% !important;
@@ -6283,7 +6285,7 @@ runBootSequence(false);
     height: 100% !important;
     transform: none !important;
   }
-  html.lecip-bezel-on #lecipScreenInner > * {
+  html.lecip-bezel-on #lecipScreenInner > *, html.lecip-bezel-on #lecipScreenInner > * > div:first-child { padding: 0 !important; box-shadow: none !important;
     width: 100% !important;
     max-width: none !important;
     height: 100% !important;
