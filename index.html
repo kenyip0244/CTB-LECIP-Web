@@ -6458,13 +6458,22 @@ runBootSequence(false);
     overflow: hidden;
     background: #000;
   }
-  #legacyFitRoot > * {
+  /* 清除原本內建虛擬外框的 padding、圓角、邊框與陰影，貼齊螢幕四邊 */
+  html.android-legacy-fit #legacyFitRoot > *,
+  html.android-legacy-fit #legacyFitRoot > * > div:first-child {
     width: 100% !important;
     max-width: none !important;
     height: 100% !important;
     max-height: none !important;
     min-height: 0 !important;
     margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html.android-legacy-fit .legacy-hide-hwbar {
+    display: none !important;
   }
 </style>
 <script>
@@ -6476,6 +6485,27 @@ runBootSequence(false);
   if (!uaMatch || parseInt(uaMatch[1], 10) > 7) return;
 
   document.documentElement.classList.add('android-legacy-fit');
+
+  function hideBuiltInHwBar(root) {
+    // 尋找原本底部的 4 粒 ⊖ / ⊕ 虛擬按鈕並隱藏整條底部虛擬機殼列
+    var btns = Array.from(root.querySelectorAll('button')).filter(function (b) {
+      var t = (b.textContent || '').trim();
+      var title = (b.title || b.getAttribute('aria-label') || '').toLowerCase();
+      return t === '⊖' || t === '⊕' || /vol|音量|bri|亮度|光度/.test(title);
+    });
+    if (btns.length >= 4) {
+      var hwBtns = btns.slice(-4);
+      var bar = hwBtns[0].parentElement;
+      while (bar && bar !== root && !bar.contains(hwBtns[3])) {
+        bar = bar.parentElement;
+      }
+      if (bar && bar !== root && bar.parentElement && bar.parentElement !== root &&
+          bar.parentElement.clientHeight > 0 && bar.parentElement.clientHeight < 110) {
+        bar = bar.parentElement;
+      }
+      if (bar && bar !== root) bar.classList.add('legacy-hide-hwbar');
+    }
+  }
 
   function setupLegacyFit() {
     var root = document.getElementById('legacyFitRoot');
@@ -6490,12 +6520,14 @@ runBootSequence(false);
       document.body.insertBefore(root, document.body.firstChild);
     }
 
+    hideBuiltInHwBar(root);
+
     function applyFit() {
       var vw = window.innerWidth || document.documentElement.clientWidth || 360;
       var vh = window.innerHeight || document.documentElement.clientHeight || 640;
 
-      // 基準最小闊度 380px、最小高度 700px，確保所有按鈕同下三站完全唔重疊
-      var scale = Math.min(vw / 380, vh / 700, 1);
+      // 移除底部虛擬掣列後可用高度增加，基準高度 620px 令字體更大更清晰
+      var scale = Math.min(vw / 380, vh / 620, 1);
       var virtualW = vw / scale;
       var virtualH = vh / scale;
 
@@ -6510,7 +6542,7 @@ runBootSequence(false);
     window.addEventListener('orientationchange', function () {
       setTimeout(applyFit, 150);
     });
-    setTimeout(applyFit, 300);
+    setTimeout(function () { hideBuiltInHwBar(root); applyFit(); }, 350);
   }
 
   if (document.readyState === 'loading') {
