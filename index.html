@@ -6135,5 +6135,48 @@ runBootSequence(false);
 })();
 </script>
 <!-- === FULLSCREEN & COMPACT LAYOUT FIX END === -->
+<!-- === TRUE FULLSCREEN TRIGGER START === -->
+<script>
+(function initTrueFullscreen() {
+  if (window._trueFsInit) return;
+  window._trueFsInit = true;
+
+  function toggleTrueFs() {
+    var doc = document;
+    var el = doc.documentElement;
+    var isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+    if (!isFs) {
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try { req.call(el); } catch (_) {}
+      }
+    } else {
+      var ex = doc.exitFullscreen || doc.webkitExitFullscreen;
+      if (ex) {
+        try { ex.call(doc); } catch (_) {}
+      }
+    }
+  }
+
+  // 連撳兩下頂部狀態列（時鐘位置）即可開關真正全螢幕（連 Via 上下工具列一齊隱藏）
+  var lastTap = 0;
+  document.addEventListener('touchend', function (e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    if (e.changedTouches[0].clientY > 85) return;
+    var now = Date.now();
+    if (now - lastTap < 350) {
+      toggleTrueFs();
+      lastTap = 0;
+    } else {
+      lastTap = now;
+    }
+  }, { passive: true });
+
+  document.addEventListener('dblclick', function (e) {
+    if (e.clientY <= 85) toggleTrueFs();
+  });
+})();
+</script>
+<!-- === TRUE FULLSCREEN TRIGGER END === -->
 </body>
 </html>
