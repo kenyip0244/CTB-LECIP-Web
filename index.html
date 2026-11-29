@@ -1789,6 +1789,10 @@ function startRandomBroadcastTicker() {
       if (!item || item.kind !== 'random_all' || !item.audioPath) return false;
       const exList = Array.isArray(item.excludeRoutes) ? item.excludeRoutes.map(x => String(x).trim().toUpperCase()).filter(Boolean) : [];
       if (rno && exList.includes(rno)) return false;
+      if (item.routeMode === 'specific') {
+        const incRoutes = Array.isArray(item.routes) ? item.routes.map(x => String(x).trim().toUpperCase()).filter(Boolean) : [];
+        if (!rno || !incRoutes.includes(rno)) return false;
+      }
       return true;
     });
     if (!pool.length) return;
