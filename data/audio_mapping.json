@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-29T15:04:41.892Z",
+  "updatedAt": "2026-11-29T15:06:23.524Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -627,6 +627,7 @@
     "1306": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1257_A.mp3",
     "1307": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1380_a.mp3",
     "1310": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1418_B.mp3",
+    "1317": "audio/stops/Mongkok Market_A.mp3",
     "1321": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1484_A.mp3",
     "1322": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1691_A.mp3",
     "1325": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1519_A.mp3",
@@ -1054,6 +1055,7 @@
     "11084": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1873_A.mp3",
     "12072": "audio/stops/Terminal 1.mp3",
     "12250": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1880_a.mp3",
+    "12353": "audio/stops/AquaMarine, Sham Mong Road_A.mp3",
     "12368": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1791_A.mp3",
     "12371": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1413_A.mp3",
     "12392": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1353_A.mp3",
@@ -1100,12 +1102,14 @@
     "12800": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1848_a.mp3",
     "12884": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1606_A.mp3",
     "12885": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1421_a.mp3",
+    "12886": "audio/stops/AquaMarine, Sham Mong Road_A.mp3",
     "12889": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1613_A.mp3",
     "12906": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1242_a.mp3",
     "12911": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1403_a.mp3",
     "12914": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1746_A.mp3",
     "12924": "audio/stops/Ap Lei Chau Main Street.mp3",
     "12925": "audio/stops/Hong Kong Academy of Medicine.mp3",
+    "12929": "audio/stops/AquaMarine, Sham Mong Road_A.mp3",
     "12932": "audio/stops/Wilson Trail.mp3",
     "12939": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1398_a.mp3",
     "12948": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1162_a.mp3",
@@ -14517,6 +14521,23 @@
       "note": "",
       "updatedBy": "Ken"
     },
+    "audio/stops/AquaMarine, Sham Mong Road_A.mp3": {
+      "stopId": "12353",
+      "stopIds": [
+        "12353",
+        "12929",
+        "12886"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "multi",
+      "heardTc": "碧海藍天",
+      "heardEn": "AquaMarine",
+      "note": "",
+      "updatedBy": "Ken"
+    },
     "audio/stops/Avenue of Stars.mp3": {
       "stopId": "4147",
       "stopIds": [
@@ -15348,6 +15369,21 @@
       "scope": "single",
       "heardTc": "利東街市",
       "heardEn": "Lei Tung Market",
+      "note": "",
+      "updatedBy": "Ken"
+    },
+    "audio/stops/Mongkok Market_A.mp3": {
+      "stopId": "1317",
+      "stopIds": [
+        "1317"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "油尖旺地區康健中心",
+      "heardEn": "Yau Tsim Mong District Health Centre",
       "note": "",
       "updatedBy": "Ken"
     },
@@ -28112,6 +28148,21 @@
       "updatedBy": "Ken"
     },
     {
+      "audioPath": "audio/stops/AquaMarine, Sham Mong Road_A.mp3",
+      "stopIds": [
+        "12353",
+        "12929",
+        "12886"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-29T15:06:01.014Z",
+      "updatedBy": "Ken"
+    },
+    {
       "audioPath": "audio/stops/Avenue of Stars.mp3",
       "stopIds": [
         "4147"
@@ -28841,6 +28892,19 @@
       "tripNames": [],
       "note": "",
       "updatedAt": "2026-11-25T14:40:51.821Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/Mongkok Market_A.mp3",
+      "stopIds": [
+        "1317"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-29T15:06:21.161Z",
       "updatedBy": "Ken"
     },
     {
@@ -30713,6 +30777,17 @@
       "updatedBy": "Ken"
     },
     {
+      "audioPath": "audio/stops/A21Z_A.mp3",
+      "scope": "trips",
+      "routes": [],
+      "tripNames": [
+        "A21-紅磡站-1"
+      ],
+      "note": "",
+      "updatedAt": "2026-11-29T15:05:42.738Z",
+      "updatedBy": "Ken"
+    },
+    {
       "audioPath": "audio/stops/H1_PEN.mp3",
       "scope": "trips",
       "routes": [],
@@ -30911,7 +30986,142 @@
       "updatedBy": "Ken"
     }
   ],
-  "specialBroadcasts": [],
+  "specialBroadcasts": [
+    {
+      "audioPath": "audio/stops/H2 arr STF.mp3",
+      "kind": "after_stop",
+      "stopIds": [
+        "360"
+      ],
+      "routeMode": "specific",
+      "routes": [
+        "H2"
+      ],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "",
+      "lat": null,
+      "lng": null,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-26T10:10:20.738Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/H2K_return.mp3",
+      "kind": "after_stop",
+      "stopIds": [
+        "219",
+        "1331",
+        "10000065",
+        "10000140",
+        "7041",
+        "4025",
+        "1279",
+        "10000344",
+        "9015"
+      ],
+      "routeMode": "specific",
+      "routes": [
+        "H2K"
+      ],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "",
+      "lat": null,
+      "lng": null,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-26T11:14:33.851Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/H2K arr STF.mp3",
+      "kind": "after_stop",
+      "stopIds": [
+        "360"
+      ],
+      "routeMode": "specific",
+      "routes": [
+        "H2K"
+      ],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "中環碼頭 - 天星小輪",
+      "lat": 22.286702,
+      "lng": 114.160186,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-26T11:29:08.596Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/CTB Peak route.mp3",
+      "kind": "location",
+      "stopIds": [],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "",
+      "lat": 22.353567,
+      "lng": 114.082492,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-28T13:01:36.912Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/+Approaching Airport.mp3",
+      "kind": "location",
+      "stopIds": [],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "",
+      "lat": 22.29273,
+      "lng": 113.938648,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-28T13:26:32.798Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/stops/Safety announcement from CTB HONG KONG CITYSIGHTSEEING.mp3",
+      "kind": "random_all",
+      "stopIds": [],
+      "routeMode": "specific",
+      "routes": [
+        "H1",
+        "H2",
+        "H2K",
+        "H3",
+        "H4"
+      ],
+      "tripMode": "all",
+      "tripNames": [],
+      "locationName": "",
+      "lat": null,
+      "lng": null,
+      "radiusM": 80,
+      "excludeRoutes": [],
+      "intervalMin": 5,
+      "note": "",
+      "updatedAt": "2026-11-29T02:52:08.553Z",
+      "updatedBy": "Ken"
+    }
+  ],
   "tripNames": {
     "73|I|1": {
       "bound": "I",
