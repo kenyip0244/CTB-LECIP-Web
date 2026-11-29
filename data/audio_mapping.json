@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-29T15:12:39.416Z",
+  "updatedAt": "2026-11-29T15:21:46.604Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -33192,6 +33192,638 @@
       "tripType": "normal",
       "updatedAt": "2026-11-25T00:55:44.681Z",
       "updatedBy": "成員-9psp",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "SP5B|O|czdb71": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "3874",
+          "sectionFare": 34.5,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.323022812091,
+            "lng": 114.19300334053,
+            "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
+            "nameSc": "启德体育园, 宋皇台道",
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "numId": "3874",
+            "stopId": "3874",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "3359",
+          "sectionFare": 34.5,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.357549202091,
+            "lng": 114.01974185053,
+            "nameEn": "Tuen Mun Road Bus-Bus Interchange (Upper Level), Tuen Mun Road",
+            "nameSc": "屯门公路巴士转乘站(上层), 屯门公路",
+            "nameTc": "屯門公路巴士轉乘站(上層), 屯門公路",
+            "numId": "3359",
+            "stopId": "3359",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 3,
+          "stopId": "9819",
+          "sectionFare": 34.5,
+          "section": 1
+        },
+        {
+          "seq": 4,
+          "stopId": "9825",
+          "sectionFare": 34.5,
+          "section": 1
+        },
+        {
+          "seq": 5,
+          "stopId": "3431",
+          "sectionFare": 34.5,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.413265072091,
+            "lng": 113.97983169053,
+            "nameEn": "Fu Tei, Tuen Mun Road",
+            "nameSc": "虎地, 屯门公路",
+            "nameTc": "虎地, 屯門公路",
+            "numId": "3431",
+            "stopId": "3431",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 6,
+          "stopId": "3351",
+          "sectionFare": 34.5,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.415444592091,
+            "lng": 113.97967649053,
+            "nameEn": "Ng Lau Road, Lam Tei Interchange",
+            "nameSc": "五柳路, 蓝地交汇处",
+            "nameTc": "五柳路, 藍地交匯處",
+            "numId": "3351",
+            "stopId": "3351",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 7,
+          "stopId": "3209",
+          "sectionFare": 34.5,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.414752742091,
+            "lng": 113.97739414053,
+            "nameEn": "Yan Tin Estate, Tsing Lun Road",
+            "nameSc": "欣田邨, 青麟路",
+            "nameTc": "欣田邨, 青麟路",
+            "numId": "3209",
+            "stopId": "3209",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 8,
+          "stopId": "10000011",
+          "sectionFare": 34.5,
+          "section": 1
+        },
+        {
+          "seq": 9,
+          "stopId": "3767",
+          "sectionFare": 34.5,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.411996442091,
+            "lng": 113.97034985053,
+            "nameEn": "NOVO LAND, Yan Po Road",
+            "nameSc": "NOVO LAND, 欣宝路",
+            "nameTc": "NOVO LAND, 欣寶路",
+            "numId": "3767",
+            "stopId": "3767",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 10,
+          "stopId": "3752",
+          "sectionFare": 34.5,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.412839772091,
+            "lng": 113.96863947053,
+            "nameEn": "Wo Tin Estate",
+            "nameSc": "和田邨",
+            "nameTc": "和田邨",
+            "numId": "3752",
+            "stopId": "3752",
+            "subTc": ""
+          }
+        }
+      ],
+      "defaultName": "SP5B-去程-1",
+      "deleted": false,
+      "destTc": "和田邨",
+      "fullFare": 34.5,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "SP5B-去程-1",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "patternId": "",
+      "routeId": "SP5B",
+      "serviceType": "czdb71",
+      "tripKey": "SP5B|O|czdb71",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-29T15:16:06.722Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "SP9|O|czexvv": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "3874",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.323022812091,
+            "lng": 114.19300334053,
+            "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
+            "nameSc": "启德体育园, 宋皇台道",
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "numId": "3874",
+            "stopId": "3874",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "3595",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.315689052091,
+            "lng": 114.24021817053,
+            "nameEn": "Tseung Kwan O Tunnel Bus-Bus Interchange",
+            "nameSc": "将军澳隧道巴士转乘站",
+            "nameTc": "將軍澳隧道巴士轉乘站",
+            "numId": "3595",
+            "stopId": "3595",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 3,
+          "stopId": "2917",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.304894682091,
+            "lng": 114.25161911053,
+            "nameEn": "Tiu Keng Leng Station",
+            "nameSc": "调景岭站",
+            "nameTc": "調景嶺站",
+            "numId": "2917",
+            "stopId": "2917",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 4,
+          "stopId": "1821",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.306625192091,
+            "lng": 114.25182331053,
+            "nameEn": "Kin Ming Estate, King Ling Road",
+            "nameSc": "健明邨, 景岭路",
+            "nameTc": "健明邨, 景嶺路",
+            "numId": "1821",
+            "stopId": "1821",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 5,
+          "stopId": "1778",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.310249752091,
+            "lng": 114.25772815053,
+            "nameEn": "Tong Ming Court, Tong Ming Street",
+            "nameSc": "唐明苑, 唐明街",
+            "nameTc": "唐明苑, 唐明街",
+            "numId": "1778",
+            "stopId": "1778",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 6,
+          "stopId": "2906",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.310702812091,
+            "lng": 114.25902390053,
+            "nameEn": "TKO Spot, Tong Ming Street",
+            "nameSc": "TKO Spot, 唐明街",
+            "nameTc": "TKO Spot, 唐明街",
+            "numId": "2906",
+            "stopId": "2906",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 7,
+          "stopId": "2933",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.309853582091,
+            "lng": 114.26052688053,
+            "nameEn": "Chi Lin Buddhist Primary School, Tong Chun Street",
+            "nameSc": "佛教志莲小学, 唐俊街",
+            "nameTc": "佛教志蓮小學, 唐俊街",
+            "numId": "2933",
+            "stopId": "2933",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 8,
+          "stopId": "3477",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.306173672091,
+            "lng": 114.26157118053,
+            "nameEn": "Bauhinia Garden, Tong Chun Street",
+            "nameSc": "宝盈花园, 唐俊街",
+            "nameTc": "寶盈花園, 唐俊街",
+            "numId": "3477",
+            "stopId": "3477",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 9,
+          "stopId": "3473",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.304918592091,
+            "lng": 114.26303172053,
+            "nameEn": "Evangel College, Chi Shin Street",
+            "nameSc": "播道书院, 至善街",
+            "nameTc": "播道書院, 至善街",
+            "numId": "3473",
+            "stopId": "3473",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 10,
+          "stopId": "12464",
+          "sectionFare": 21,
+          "section": 1
+        },
+        {
+          "seq": 11,
+          "stopId": "12462",
+          "sectionFare": 21,
+          "section": 1
+        },
+        {
+          "seq": 12,
+          "stopId": "2919",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.297406192091,
+            "lng": 114.27252052053,
+            "nameEn": "The Beaumount, Wan Po Road",
+            "nameSc": "峻滢, 环保大道",
+            "nameTc": "峻瀅, 環保大道",
+            "numId": "2919",
+            "stopId": "2919",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 13,
+          "stopId": "2928",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.294212732091,
+            "lng": 114.27339453053,
+            "nameEn": "Le Prestige LOHAS Park, Wan Po Road",
+            "nameSc": "日出康城领都, 环保大道",
+            "nameTc": "日出康城領都, 環保大道",
+            "numId": "2928",
+            "stopId": "2928",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 14,
+          "stopId": "2929",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.296755222091,
+            "lng": 114.27266472053,
+            "nameEn": "The Capitol LOHAS Park, Wan Po Road",
+            "nameSc": "日出康城首都, 环保大道",
+            "nameTc": "日出康城首都, 環保大道",
+            "numId": "2929",
+            "stopId": "2929",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 15,
+          "stopId": "3329",
+          "sectionFare": 21,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.295872872091,
+            "lng": 114.26836001053,
+            "nameEn": "LOHAS Park",
+            "nameSc": "日出康城",
+            "nameTc": "日出康城",
+            "numId": "3329",
+            "stopId": "3329",
+            "subTc": ""
+          }
+        }
+      ],
+      "defaultName": "SP9-去程-1",
+      "deleted": false,
+      "destTc": "日出康城",
+      "fullFare": 21,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "SP9-去程-1",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "patternId": "",
+      "routeId": "SP9",
+      "serviceType": "czexvv",
+      "tripKey": "SP9|O|czexvv",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-29T15:17:36.456Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "SP10|O|czgxtn": {
+      "tripKey": "SP10|O|czgxtn",
+      "name": "SP10-去程-1",
+      "defaultName": "SP10-去程-1",
+      "tripLabel": "正常路線",
+      "routeId": "SP10",
+      "bound": "O",
+      "serviceType": "czgxtn",
+      "patternId": "",
+      "labelCleared": false,
+      "destTc": "中環 (港澳碼頭",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "fullFare": 25.8,
+      "tripType": "normal",
+      "viaText": "",
+      "isManual": true,
+      "deleted": false,
+      "updatedAt": "2026-11-29T15:21:45.418Z",
+      "updatedBy": "Ken",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "3874",
+          "sectionFare": 25.8,
+          "section": 1,
+          "apiStopMeta": {
+            "stopId": "3874",
+            "numId": "3874",
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "subTc": "",
+            "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
+            "nameSc": "启德体育园, 宋皇台道",
+            "lat": 22.323022812091,
+            "lng": 114.19300334053
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "9015",
+          "sectionFare": 25.8,
+          "section": 1
+        },
+        {
+          "seq": 3,
+          "stopId": "2568",
+          "sectionFare": 25.8,
+          "section": 1,
+          "apiStopMeta": {
+            "stopId": "2568",
+            "numId": "2568",
+            "nameTc": "百德新街, 告士打道",
+            "subTc": "",
+            "nameEn": "Paterson Street, Gloucester Road",
+            "nameSc": "百德新街, 告士打道",
+            "lat": 22.282502402091,
+            "lng": 114.18503389053
+          }
+        },
+        {
+          "seq": 4,
+          "stopId": "2563",
+          "sectionFare": 25.8,
+          "section": 1,
+          "apiStopMeta": {
+            "stopId": "2563",
+            "numId": "2563",
+            "nameTc": "馬師道, 告士打道",
+            "subTc": "",
+            "nameEn": "Marsh Road, Gloucester Road",
+            "nameSc": "马师道, 告士打道",
+            "lat": 22.280426062091,
+            "lng": 114.17971701053
+          }
+        },
+        {
+          "seq": 5,
+          "stopId": "2419",
+          "sectionFare": 25.8,
+          "section": 1,
+          "apiStopMeta": {
+            "stopId": "2419",
+            "numId": "2419",
+            "nameTc": "六國酒店, 告士打道",
+            "subTc": "",
+            "nameEn": "Gloucester Luk Kwok, Gloucester Road",
+            "nameSc": "六国酒店, 告士打道",
+            "lat": 22.279008442091,
+            "lng": 114.17233107053
+          }
+        },
+        {
+          "seq": 6,
+          "stopId": "2448",
+          "sectionFare": 25.8,
+          "section": 1,
+          "apiStopMeta": {
+            "stopId": "2448",
+            "numId": "2448",
+            "nameTc": "循道衛理大廈, 軒尼詩道",
+            "subTc": "",
+            "nameEn": "Methodist House, Hennessy Road",
+            "nameSc": "循道卫理大厦, 轩尼诗道",
+            "lat": 22.277587912091,
+            "lng": 114.16981359053
+          }
+        },
+        {
+          "seq": 7,
+          "stopId": "122",
+          "sectionFare": 25.8,
+          "section": 1
+        },
+        {
+          "seq": 8,
+          "stopId": "319",
+          "sectionFare": 25.8,
+          "section": 1
+        },
+        {
+          "seq": 9,
+          "stopId": "22",
+          "sectionFare": 25.8,
+          "section": 1
+        },
+        {
+          "seq": 10,
+          "stopId": "8001",
+          "sectionFare": 25.8,
+          "section": 1
+        },
+        {
+          "seq": 11,
+          "stopId": "1027",
+          "sectionFare": 25.8,
+          "section": 1,
+          "apiStopMeta": {
+            "stopId": "1027",
+            "numId": "1027",
+            "nameTc": "中環 (港澳碼頭)",
+            "subTc": "",
+            "nameEn": "Central (Macao Ferry)",
+            "nameSc": "中环 (港澳码头)",
+            "lat": 22.288274152091,
+            "lng": 114.15042248053
+          }
+        }
+      ],
+      "customSeqNo": ""
+    },
+    "SP2A|O|czav0v": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "3874",
+          "sectionFare": 12.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.323022812091,
+            "lng": 114.19300334053,
+            "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
+            "nameSc": "启德体育园, 宋皇台道",
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "numId": "3874",
+            "stopId": "3874",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "1569",
+          "sectionFare": 12.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.301017462091,
+            "lng": 114.17200089053,
+            "nameEn": "Kimberley Road, Nathan Road",
+            "nameSc": "金巴利道, 弥敦道",
+            "nameTc": "金巴利道, 彌敦道",
+            "numId": "1569",
+            "stopId": "1569",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 3,
+          "stopId": "1570",
+          "sectionFare": 12.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.298997732091,
+            "lng": 114.17213916053,
+            "nameEn": "Cameron Road, Nathan Road",
+            "nameSc": "金马伦道, 弥敦道",
+            "nameTc": "金馬倫道, 彌敦道",
+            "numId": "1570",
+            "stopId": "1570",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 4,
+          "stopId": "1571",
+          "sectionFare": 12.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.295782912091,
+            "lng": 114.17236764053,
+            "nameEn": "Middle Road, Nathan Road",
+            "nameSc": "中间道, 弥敦道",
+            "nameTc": "中間道, 彌敦道",
+            "numId": "1571",
+            "stopId": "1571",
+            "subTc": ""
+          }
+        }
+      ],
+      "defaultName": "SP2A-去程-1",
+      "deleted": false,
+      "destTc": "中間道",
+      "fullFare": 12.8,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "SP2A-去程-1",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "patternId": "",
+      "routeId": "SP2A",
+      "serviceType": "czav0v",
+      "tripKey": "SP2A|O|czav0v",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-29T15:14:50.687Z",
+      "updatedBy": "Ken",
       "viaText": "",
       "customSeqNo": ""
     },
