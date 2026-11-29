@@ -1737,6 +1737,17 @@ function checkLocationSpecialBroadcasts(lat, lng) {
     const exList = Array.isArray(item.excludeRoutes) ? item.excludeRoutes.map(x => String(x).trim().toUpperCase()).filter(Boolean) : [];
     if (rno && exList.includes(rno)) continue;
 
+    if (item.routeMode === 'specific') {
+      const incRoutes = Array.isArray(item.routes) ? item.routes.map(x => String(x).trim().toUpperCase()).filter(Boolean) : [];
+      if (!rno || !incRoutes.includes(rno)) continue;
+    }
+
+    if (item.tripMode === 'specific') {
+      const incTrips = Array.isArray(item.tripNames) ? item.tripNames.map(x => String(x).trim()).filter(Boolean) : [];
+      const curTrips = (typeof getStudioCurrentTripCandidates === 'function' ? getStudioCurrentTripCandidates().tripNames : []) || [];
+      if (!incTrips.length || !curTrips.some(tn => incTrips.includes(String(tn).trim()))) continue;
+    }
+
     const radius = Number(item.radiusM) > 0 ? Number(item.radiusM) : 80;
     const dist = calcDistanceMeters(lat, lng, la, ln);
     const key = item.audioPath;
