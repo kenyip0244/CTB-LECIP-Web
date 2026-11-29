@@ -6141,6 +6141,36 @@ runBootSequence(false);
   if (window._trueFsInit) return;
   window._trueFsInit = true;
 
+  function lockPortrait() {
+    try {
+      if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        var p = screen.orientation.lock('portrait-primary');
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            try {
+              var p2 = screen.orientation.lock('portrait');
+              if (p2 && typeof p2.catch === 'function') p2.catch(function () {});
+            } catch (_) {}
+          });
+        }
+      } else if (typeof screen.lockOrientation === 'function') {
+        screen.lockOrientation('portrait-primary');
+      } else if (typeof screen.webkitLockOrientation === 'function') {
+        screen.webkitLockOrientation('portrait-primary');
+      }
+    } catch (_) {}
+  }
+
+  function onFsChange() {
+    var isFs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (isFs) {
+      lockPortrait();
+      setTimeout(lockPortrait, 150);
+    }
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
   function toggleTrueFs() {
     var doc = document;
     var el = doc.documentElement;
@@ -6148,7 +6178,13 @@ runBootSequence(false);
     if (!isFs) {
       var req = el.requestFullscreen || el.webkitRequestFullscreen;
       if (req) {
-        try { req.call(el); } catch (_) {}
+        try {
+          var res = req.call(el);
+          if (res && typeof res.then === 'function') {
+            res.then(lockPortrait).catch(function () {});
+          }
+          setTimeout(lockPortrait, 120);
+        } catch (_) {}
       }
     } else {
       var ex = doc.exitFullscreen || doc.webkitExitFullscreen;
@@ -6158,7 +6194,7 @@ runBootSequence(false);
     }
   }
 
-  // 連撳兩下頂部狀態列（時鐘位置）即可開關真正全螢幕（連 Via 上下工具列一齊隱藏）
+  // 連撳兩下頂部狀態列（時鐘位置）開關真全螢幕並鎖定直向
   var lastTap = 0;
   document.addEventListener('touchend', function (e) {
     if (!e.changedTouches || !e.changedTouches.length) return;
