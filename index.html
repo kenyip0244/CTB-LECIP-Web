@@ -6214,5 +6214,228 @@ runBootSequence(false);
 })();
 </script>
 <!-- === TRUE FULLSCREEN TRIGGER END === -->
+<!-- === REAL HARDWARE BEZEL START === -->
+<style>
+  html.lecip-bezel-on, html.lecip-bezel-on body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    background: #0a0a0c !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #lecipBezelStage {
+    position: relative;
+    width: min(100vw, calc(100dvh * 0.601));
+    height: min(100dvh, calc(100vw / 0.601));
+    user-select: none;
+    -webkit-user-select: none;
+    flex-shrink: 0;
+  }
+  html:not(.lecip-bezel-on) #lecipBezelStage {
+    width: 100% !important;
+    height: 100% !important;
+    position: static !important;
+  }
+  #lecipBezelBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 16px 36px rgba(0,0,0,0.85));
+  }
+  html:not(.lecip-bezel-on) #lecipBezelBg,
+  html:not(.lecip-bezel-on) .lecip-hw-hitbox {
+    display: none !important;
+  }
+  #lecipScreenSlot {
+    position: absolute;
+    left: 16.81%;
+    top: 13.44%;
+    width: 64.82%;
+    height: 73.33%;
+    z-index: 10;
+    overflow: hidden;
+    background: #000;
+    border-radius: 2px;
+  }
+  html:not(.lecip-bezel-on) #lecipScreenSlot {
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+  }
+  #lecipScreenInner {
+    width: 390px;
+    transform-origin: top left;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  html:not(.lecip-bezel-on) #lecipScreenInner {
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+  }
+  html.lecip-bezel-on #lecipScreenInner > * {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .lecip-hw-hitbox {
+    position: absolute;
+    top: 90.2%;
+    height: 7.4%;
+    z-index: 30;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lecip-hw-hitbox:active {
+    background: rgba(255,255,255,0.22);
+  }
+  #btnToggleBezelMode {
+    position: fixed;
+    top: 6px;
+    right: 6px;
+    z-index: 9999;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    font-size: 11px;
+    font-weight: 800;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+  }
+  html.lecip-bezel-on .lecip-dup-hwbar {
+    display: none !important;
+  }
+</style>
+<script>
+(function initRealHardwareBezel() {
+  if (window._realBezelInit) return;
+  window._realBezelInit = true;
+
+  // Android 7 或以下直接停用外殼，保持純全螢幕
+  var uaMatch = (navigator.userAgent || '').match(/Android\s+(\d+)/i);
+  if (uaMatch && parseInt(uaMatch[1], 10) <= 7) {
+    document.documentElement.classList.remove('lecip-bezel-on');
+    return;
+  }
+
+  function findOriginalHwButtons(root) {
+    var byId = [
+      document.getElementById('hwVolDown') || document.getElementById('btnVolDown') || document.getElementById('volDown'),
+      document.getElementById('hwVolUp')   || document.getElementById('btnVolUp')   || document.getElementById('volUp'),
+      document.getElementById('hwBriDown') || document.getElementById('btnBriDown') || document.getElementById('briDown'),
+      document.getElementById('hwBriUp')   || document.getElementById('btnBriUp')   || document.getElementById('briUp')
+    ];
+    if (byId.every(Boolean)) return byId;
+    var btns = Array.from(root.querySelectorAll('button')).filter(function (b) {
+      var t = (b.textContent || '').trim();
+      var title = (b.title || b.getAttribute('aria-label') || '').toLowerCase();
+      return t === '⊖' || t === '⊕' || /vol|音量|bri|亮度|光度/.test(title);
+    });
+    return btns.length >= 4 ? btns.slice(-4) : [];
+  }
+
+  function setupBezel() {
+    var bodyChildren = Array.from(document.body.children).filter(function (el) {
+      return el.tagName !== 'SCRIPT' &&
+        el.tagName !== 'STYLE' &&
+        el.id !== 'btnToggleBezelMode' &&
+        el.id !== 'lecipBezelStage';
+    });
+    if (!bodyChildren.length) return;
+
+    var stage = document.createElement('div');
+    stage.id = 'lecipBezelStage';
+    stage.innerHTML =
+      '<img id="lecipBezelBg" src="assets/lecip2.png" alt="LECIP Hardware Bezel" draggable="false" />' +
+      '<div id="lecipScreenSlot"><div id="lecipScreenInner"></div></div>' +
+      '<button type="button" id="hwHitVolDown" class="lecip-hw-hitbox" style="left:20.5%; width:13.5%;" title="音量減"></button>' +
+      '<button type="button" id="hwHitVolUp"   class="lecip-hw-hitbox" style="left:34.2%; width:13.5%;" title="音量加"></button>' +
+      '<button type="button" id="hwHitBriDown" class="lecip-hw-hitbox" style="left:53.0%; width:13.5%;" title="光度減"></button>' +
+      '<button type="button" id="hwHitBriUp"   class="lecip-hw-hitbox" style="left:66.7%; width:13.5%;" title="光度加"></button>';
+
+    var inner = stage.querySelector('#lecipScreenInner');
+    bodyChildren.forEach(function (el) { inner.appendChild(el); });
+    document.body.insertBefore(stage, document.body.firstChild);
+
+    var origBtns = findOriginalHwButtons(inner);
+    if (origBtns.length === 4) {
+      ['hwHitVolDown', 'hwHitVolUp', 'hwHitBriDown', 'hwHitBriUp'].forEach(function (id, i) {
+        var hit = document.getElementById(id);
+        if (hit) hit.onclick = function () { origBtns[i].click(); };
+      });
+      var bar = origBtns[0].parentElement;
+      while (bar && bar !== inner && !bar.contains(origBtns[3])) bar = bar.parentElement;
+      if (bar && bar !== inner && bar.parentElement !== inner && bar.parentElement && bar.parentElement.clientHeight > 0 && bar.parentElement.clientHeight < 95) {
+        bar = bar.parentElement;
+      }
+      if (bar && bar !== inner) bar.classList.add('lecip-dup-hwbar');
+    }
+
+    var slot = document.getElementById('lecipScreenSlot');
+    function syncScale() {
+      if (!document.documentElement.classList.contains('lecip-bezel-on')) {
+        inner.style.transform = '';
+        inner.style.height = '';
+        return;
+      }
+      var rect = slot.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      var virtualW = 390;
+      var scale = rect.width / virtualW;
+      inner.style.width = virtualW + 'px';
+      inner.style.height = (rect.height / scale) + 'px';
+      inner.style.transform = 'scale(' + scale.toFixed(5) + ')';
+    }
+
+    var toggleBtn = document.createElement('button');
+    toggleBtn.id = 'btnToggleBezelMode';
+    toggleBtn.type = 'button';
+    document.body.appendChild(toggleBtn);
+
+    function applyBezelMode(on) {
+      document.documentElement.classList.toggle('lecip-bezel-on', on);
+      localStorage.setItem('lecip_bezel_mode', on ? '1' : '0');
+      toggleBtn.textContent = on ? '⛶ 全螢幕' : '📱 實機殼';
+      requestAnimationFrame(syncScale);
+    }
+
+    toggleBtn.onclick = function () {
+      applyBezelMode(!document.documentElement.classList.contains('lecip-bezel-on'));
+    };
+
+    window.addEventListener('resize', syncScale);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncScale).observe(slot);
+
+    applyBezelMode(localStorage.getItem('lecip_bezel_mode') !== '0');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupBezel);
+  } else {
+    setupBezel();
+  }
+})();
+</script>
+<!-- === REAL HARDWARE BEZEL END === -->
 </body>
 </html>
