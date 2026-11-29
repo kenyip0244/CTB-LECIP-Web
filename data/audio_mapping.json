@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-29T15:06:23.524Z",
+  "updatedAt": "2026-11-29T15:12:39.416Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -30126,6 +30126,15 @@
       "updatedBy": "Ken"
     },
     {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/176R_SAT.mp3",
+      "scope": "trips",
+      "routes": [],
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-29T15:06:54.075Z",
+      "updatedBy": "Ken"
+    },
+    {
       "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/171A_NOH.mp3",
       "scope": "trips",
       "routes": [],
@@ -30371,6 +30380,15 @@
       ],
       "note": "962A 往 金鐘 (紅棉路支路力寶中心外)（CTD 自動配對）",
       "updatedAt": "2026-11-26T09:51:31.990Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/962S_MOT.mp3",
+      "scope": "trips",
+      "routes": [],
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-29T15:06:33.752Z",
       "updatedBy": "Ken"
     },
     {
@@ -30784,7 +30802,7 @@
         "A21-紅磡站-1"
       ],
       "note": "",
-      "updatedAt": "2026-11-29T15:05:42.738Z",
+      "updatedAt": "2026-11-29T15:05:40.162Z",
       "updatedBy": "Ken"
     },
     {
@@ -31123,6 +31141,159 @@
     }
   ],
   "tripNames": {
+    "50R|O|cz42kv": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "2837",
+          "sectionFare": 27.2,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.302319802091,
+            "lng": 114.18272304053,
+            "nameEn": "Hong Kong Coliseum",
+            "nameSc": "香港体育馆",
+            "nameTc": "香港體育館",
+            "numId": "2837",
+            "stopId": "2837",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "3359",
+          "sectionFare": 27.2,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.357549202091,
+            "lng": 114.01974185053,
+            "nameEn": "Tuen Mun Road Bus-Bus Interchange (Upper Level), Tuen Mun Road",
+            "nameSc": "屯门公路巴士转乘站(上层), 屯门公路",
+            "nameTc": "屯門公路巴士轉乘站(上層), 屯門公路",
+            "numId": "3359",
+            "stopId": "3359",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 3,
+          "stopId": "9819",
+          "sectionFare": 27.2,
+          "section": 1
+        },
+        {
+          "seq": 4,
+          "stopId": "9825",
+          "sectionFare": 27.2,
+          "section": 1
+        },
+        {
+          "seq": 5,
+          "stopId": "3431",
+          "sectionFare": 27.2,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.413265072091,
+            "lng": 113.97983169053,
+            "nameEn": "Fu Tei, Tuen Mun Road",
+            "nameSc": "虎地, 屯门公路",
+            "nameTc": "虎地, 屯門公路",
+            "numId": "3431",
+            "stopId": "3431",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 6,
+          "stopId": "3351",
+          "sectionFare": 27.2,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.415444592091,
+            "lng": 113.97967649053,
+            "nameEn": "Ng Lau Road, Lam Tei Interchange",
+            "nameSc": "五柳路, 蓝地交汇处",
+            "nameTc": "五柳路, 藍地交匯處",
+            "numId": "3351",
+            "stopId": "3351",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 7,
+          "stopId": "3209",
+          "sectionFare": 27.2,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.414752742091,
+            "lng": 113.97739414053,
+            "nameEn": "Yan Tin Estate, Tsing Lun Road",
+            "nameSc": "欣田邨, 青麟路",
+            "nameTc": "欣田邨, 青麟路",
+            "numId": "3209",
+            "stopId": "3209",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 8,
+          "stopId": "10000011",
+          "sectionFare": 27.2,
+          "section": 1
+        },
+        {
+          "seq": 9,
+          "stopId": "3767",
+          "sectionFare": 27.2,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.411996442091,
+            "lng": 113.97034985053,
+            "nameEn": "NOVO LAND, Yan Po Road",
+            "nameSc": "NOVO LAND, 欣宝路",
+            "nameTc": "NOVO LAND, 欣寶路",
+            "numId": "3767",
+            "stopId": "3767",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 10,
+          "stopId": "3752",
+          "sectionFare": 27.2,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.412839772091,
+            "lng": 113.96863947053,
+            "nameEn": "Wo Tin Estate",
+            "nameSc": "和田邨",
+            "nameTc": "和田邨",
+            "numId": "3752",
+            "stopId": "3752",
+            "subTc": ""
+          }
+        }
+      ],
+      "defaultName": "50R-去程-1",
+      "deleted": false,
+      "destTc": "和田邨",
+      "fullFare": 27.2,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "50R-去程-1",
+      "origTc": "香港體育館",
+      "patternId": "",
+      "routeId": "50R",
+      "serviceType": "cz42kv",
+      "tripKey": "50R|O|cz42kv",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-29T15:12:31.095Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
     "73|I|1": {
       "bound": "I",
       "customSeqNo": "",
@@ -33021,6 +33192,67 @@
       "tripType": "normal",
       "updatedAt": "2026-11-25T00:55:44.681Z",
       "updatedBy": "成員-9psp",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "SP2|O|cz5tz3": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "3874",
+          "sectionFare": 12.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.323022812091,
+            "lng": 114.19300334053,
+            "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
+            "nameSc": "启德体育园, 宋皇台道",
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "numId": "3874",
+            "stopId": "3874",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "3692",
+          "sectionFare": 12.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.324182122091,
+            "lng": 114.16989856053,
+            "nameEn": "Prince Edward Station, Prince Edward Road West",
+            "nameSc": "太子站, 太子道西",
+            "nameTc": "太子站, 太子道西",
+            "numId": "3692",
+            "stopId": "3692",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 3,
+          "stopId": "7036",
+          "sectionFare": 12.8,
+          "section": 1
+        }
+      ],
+      "defaultName": "SP2-去程-1",
+      "deleted": false,
+      "destTc": "銀行中心",
+      "fullFare": 12.8,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "SP2-去程-1",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "patternId": "",
+      "routeId": "SP2",
+      "serviceType": "cz5tz3",
+      "tripKey": "SP2|O|cz5tz3",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-29T15:10:09.618Z",
+      "updatedBy": "Ken",
       "viaText": "",
       "customSeqNo": ""
     }
