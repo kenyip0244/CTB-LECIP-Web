@@ -6586,7 +6586,6 @@ runBootSequence(false);
 <!-- === MATTE SCREEN EFFECT END === -->
 <!-- === BEZEL IN MAINTENANCE START === -->
 <style>
-  /* 隱藏原本右上角浮動切換掣 */
   #btnToggleBezelMode {
     display: none !important;
   }
@@ -6600,79 +6599,66 @@ runBootSequence(false);
     return document.documentElement.classList.contains('lecip-bezel-on');
   }
 
-  function triggerBezelToggle() {
+  function setBezelMode(on) {
+    if (isBezelOn() === on) return;
     var origBtn = document.getElementById('btnToggleBezelMode');
     if (origBtn) {
       origBtn.click();
-      return;
+    } else {
+      document.documentElement.classList.toggle('lecip-bezel-on', on);
+      localStorage.setItem('lecip_bezel_mode', on ? '1' : '0');
+      window.dispatchEvent(new Event('resize'));
     }
-    var next = !isBezelOn();
-    document.documentElement.classList.toggle('lecip-bezel-on', next);
-    localStorage.setItem('lecip_bezel_mode', next ? '1' : '0');
-    window.dispatchEvent(new Event('resize'));
+    setTimeout(syncMaintBtns, 30);
+  }
+
+  function syncMaintBtns() {
+    var bOn = document.getElementById('maintBezelOnBtn');
+    var bOff = document.getElementById('maintBezelOffBtn');
+    if (!bOn || !bOff) return;
+    var on = isBezelOn();
+    bOn.style.background = on ? '#0074f0' : '#27272a';
+    bOn.style.color = '#ffffff';
+    bOff.style.background = !on ? '#0074f0' : '#27272a';
+    bOff.style.color = '#ffffff';
   }
 
   function injectMaintToggle() {
-    if (document.getElementById('maintBezelToggleBtn')) {
-      syncMaintBtnText();
+    if (document.getElementById('maintBezelToggleWrap')) {
+      syncMaintBtns();
       return;
     }
 
-    // 偵測是否已進入「維修模式」頁面（排除設定主頁的「維修模式」按鈕本身）
-    var allEls = document.querySelectorAll('h1, h2, h3, div, span');
-    var maintHeader = null;
-    for (var i = 0; i < allEls.length; i++) {
-      var el = allEls[i];
-      if (el.closest('button')) continue;
-      if (el.children.length > 1) continue;
-      var txt = (el.textContent || '').trim();
-      if (txt === '維修模式' || txt === '維修模式 (Maintenance)' || txt.indexOf('維修模式') === 0 && txt.length <= 16) {
-        // 確認畫面唔係設定主選單（設定主選單會同時有「車長喜好設定」）
-        var bodyTxt = document.body.textContent || '';
-        if (bodyTxt.indexOf('車長喜好設定') !== -1 && bodyTxt.indexOf('診斷模式') !== -1) return;
-        maintHeader = el;
+    // 直接定位「測試八達通轉分段提示音」或「清除離線快取並重新載入」按鈕
+    var btns = document.querySelectorAll('button');
+    var anchorBtn = null;
+    for (var i = 0; i < btns.length; i++) {
+      var t = (btns[i].textContent || '').trim();
+      if (t.indexOf('測試八達通轉分段提示音') !== -1 || t.indexOf('清除離線快取並重新載入') !== -1) {
+        anchorBtn = btns[i];
         break;
       }
     }
-    if (!maintHeader) return;
-
-    // 搵合適容器插入開關掣
-    var container = maintHeader.parentElement;
-    if (container && container.nextElementSibling && container.nextElementSibling.tagName === 'DIV') {
-      container = container.nextElementSibling;
-    }
-    if (!container) return;
+    if (!anchorBtn || !anchorBtn.parentElement) return;
 
     var wrap = document.createElement('div');
     wrap.id = 'maintBezelToggleWrap';
-    wrap.style.cssText = 'margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: space-between; gap: 10px;';
+    wrap.style.cssText = 'border: 1px solid #52525b; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.03);';
     wrap.innerHTML =
-      '<div style="color:#fff;font-size:13px;font-weight:800;">實機外殼顯示 (lecip2)</div>' +
-      '<button id="maintBezelToggleBtn" type="button" style="padding:7px 14px;border-radius:8px;font-size:12px;font-weight:900;border:none;cursor:pointer;"></button>';
+      '<div style="color:#e4e4e7;font-size:13px;font-weight:800;margin-bottom:8px;">實機外殼顯示 (lecip2)</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+        '<button id="maintBezelOnBtn" type="button" style="padding:10px 8px;border-radius:8px;font-size:13px;font-weight:800;border:none;cursor:pointer;">顯示實機殼</button>' +
+        '<button id="maintBezelOffBtn" type="button" style="padding:10px 8px;border-radius:8px;font-size:13px;font-weight:800;border:none;cursor:pointer;">純全螢幕</button>' +
+      '</div>';
 
-    container.appendChild(wrap);
+    anchorBtn.parentElement.insertBefore(wrap, anchorBtn);
 
-    var btn = document.getElementById('maintBezelToggleBtn');
-    btn.onclick = function () {
-      triggerBezelToggle();
-      setTimeout(syncMaintBtnText, 30);
-    };
-    syncMaintBtnText();
+    document.getElementById('maintBezelOnBtn').onclick = function () { setBezelMode(true); };
+    document.getElementById('maintBezelOffBtn').onclick = function () { setBezelMode(false); };
+    syncMaintBtns();
   }
 
-  function syncMaintBtnText() {
-    var btn = document.getElementById('maintBezelToggleBtn');
-    if (!btn) return;
-    var on = isBezelOn();
-    btn.textContent = on ? '已開啟（點擊轉全螢幕）' : '已關閉（點擊開實機殼）';
-    btn.style.background = on ? '#0b875b' : '#475569';
-    btn.style.color = '#ffffff';
-  }
-
-  var obs = new MutationObserver(function () {
-    injectMaintToggle();
-  });
-
+  var obs = new MutationObserver(injectMaintToggle);
   function startWatch() {
     obs.observe(document.body, { childList: true, subtree: true });
     injectMaintToggle();
