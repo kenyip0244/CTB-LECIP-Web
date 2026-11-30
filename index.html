@@ -6285,7 +6285,7 @@ runBootSequence(false);
     height: 100% !important;
     transform: none !important;
   }
-  html.lecip-bezel-on #lecipScreenInner > *, html.lecip-bezel-on #lecipScreenInner > * > div:first-child { padding: 0 !important; box-shadow: none !important;
+  html.lecip-bezel-on #lecipScreenInner > * { padding: 0 !important; box-shadow: none !important;
     width: 100% !important;
     max-width: none !important;
     height: 100% !important;
@@ -6406,7 +6406,7 @@ runBootSequence(false);
       var scale = rect.width / virtualW;
       inner.style.width = virtualW + 'px';
       inner.style.height = (rect.height / scale) + 'px';
-      inner.style.transform = 'scale(' + scale.toFixed(5) + ')';
+      var sc = 'scale(' + scale.toFixed(5) + ')'; inner.style.transform = sc; inner.style.webkitTransform = sc;
     }
 
     var toggleBtn = document.createElement('button');
@@ -6418,7 +6418,7 @@ runBootSequence(false);
       document.documentElement.classList.toggle('lecip-bezel-on', on);
       localStorage.setItem('lecip_bezel_mode', on ? '1' : '0');
       toggleBtn.textContent = on ? '⛶ 全螢幕' : '📱 實機殼';
-      requestAnimationFrame(syncScale);
+      requestAnimationFrame(syncScale); setTimeout(syncScale, 150); setTimeout(syncScale, 500);
     }
 
     toggleBtn.onclick = function () {
@@ -6555,35 +6555,6 @@ runBootSequence(false);
 })();
 </script>
 <!-- === ANDROID LEGACY AUTOFIT END === -->
-<!-- === MATTE SCREEN EFFECT START === -->
-<style>
-  /* 徹底裁走外殼四角殘餘白邊 */
-  html.lecip-bezel-on #lecipBezelStage {
-    border-radius: 7.5% / 4.5% !important;
-    overflow: hidden !important;
-  }
-  html.lecip-bezel-on #lecipBezelBg {
-    transform: scale(1.025);
-  }
-  /* 螢幕內凹陰影 + 磨砂防反光質感層 */
-  html.lecip-bezel-on #lecipScreenSlot {
-    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85), inset 0 2px 4px rgba(0, 0, 0, 0.7);
-  }
-  html.lecip-bezel-on #lecipScreenSlot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 50;
-    pointer-events: none;
-    background-image:
-      linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 38%, rgba(0,0,0,0.04) 65%, rgba(255,255,255,0.06) 100%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
-    background-size: 100% 100%, 120px 120px;
-    mix-blend-mode: screen;
-    opacity: 0.75;
-  }
-</style>
-<!-- === MATTE SCREEN EFFECT END === -->
 <!-- === BEZEL IN MAINTENANCE START === -->
 <style>
   #btnToggleBezelMode {
@@ -6672,5 +6643,30 @@ runBootSequence(false);
 })();
 </script>
 <!-- === BEZEL IN MAINTENANCE END === -->
+<!-- === MATTE SCREEN EFFECT START === -->
+<style>
+  html.lecip-bezel-on #lecipBezelStage {
+    border-radius: 7.5% / 4.5% !important;
+    overflow: hidden !important;
+  }
+  html.lecip-bezel-on #lecipBezelBg {
+    transform: scale(1.025);
+    -webkit-transform: scale(1.025);
+  }
+  html.lecip-bezel-on #lecipScreenSlot {
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85), inset 0 2px 4px rgba(0, 0, 0, 0.7);
+  }
+  /* 移除 mix-blend-mode，改用純低透明度漸層確保 iPadOS/iOS 正常渲染 */
+  html.lecip-bezel-on #lecipScreenSlot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background-image:
+      linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 40%, rgba(0,0,0,0.03) 70%, rgba(255,255,255,0.05) 100%);
+  }
+</style>
+<!-- === MATTE SCREEN EFFECT END === -->
 </body>
 </html>
