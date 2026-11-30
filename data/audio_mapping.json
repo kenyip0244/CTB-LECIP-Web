@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-30T10:14:45.203Z",
+  "updatedAt": "2026-11-30T10:34:15.688Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -14581,7 +14581,8 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1"
+        "H1",
+        "H20"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -15775,7 +15776,8 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H2"
+        "H2",
+        "H20"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -16262,7 +16264,8 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1"
+        "H1",
+        "H20"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -28233,12 +28236,13 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1"
+        "H1",
+        "H20"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-26T09:48:23.477Z",
+      "updatedAt": "2026-11-30T10:33:43.262Z",
       "updatedBy": "Ken"
     },
     {
@@ -29279,12 +29283,13 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H2"
+        "H2",
+        "H20"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-26T10:11:59.357Z",
+      "updatedAt": "2026-11-30T10:33:43.262Z",
       "updatedBy": "Ken"
     },
     {
@@ -29704,12 +29709,13 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1"
+        "H1",
+        "H20"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-26T09:50:35.915Z",
+      "updatedAt": "2026-11-30T10:33:43.262Z",
       "updatedBy": "Ken"
     },
     {
@@ -33105,6 +33111,53 @@
       "updatedBy": "Ken",
       "viaText": ""
     },
+    "H20|O|c4qruz": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "13126",
+          "sectionFare": 48.4,
+          "section": 1
+        },
+        {
+          "seq": 2,
+          "stopId": "4147",
+          "sectionFare": 48.4,
+          "section": 1
+        },
+        {
+          "seq": 3,
+          "stopId": "1278",
+          "sectionFare": 48.4,
+          "section": 1
+        },
+        {
+          "seq": 4,
+          "stopId": "13236",
+          "sectionFare": 48.4,
+          "section": 1
+        }
+      ],
+      "defaultName": "H20-去程-1",
+      "deleted": false,
+      "destTc": "半島酒店",
+      "fullFare": 48.4,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "H20-去程-1",
+      "origTc": "啟德郵輪碼頭",
+      "patternId": "",
+      "routeId": "H20",
+      "serviceType": "c4qruz",
+      "tripKey": "H20|O|c4qruz",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:34:09.894Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
     "H4|O|cfgv2z": {
       "bound": "O",
       "customSeqNo": "",
@@ -33804,6 +33857,228 @@
       "viaText": "",
       "customSeqNo": ""
     },
+    "SP11|O|c4kzq2": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "003874",
+          "sectionFare": 30,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.32302,
+            "lng": 114.193,
+            "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
+            "nameSc": "啟德體育園, 宋皇臺道",
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "numId": "3874",
+            "stopId": "003874",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "885",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 3,
+          "stopId": "144",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 4,
+          "stopId": "10000202",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 5,
+          "stopId": "146",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 6,
+          "stopId": "147",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 7,
+          "stopId": "148",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 8,
+          "stopId": "180",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 9,
+          "stopId": "151",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 10,
+          "stopId": "152",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 11,
+          "stopId": "3001",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 12,
+          "stopId": "3268",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 13,
+          "stopId": "33",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 14,
+          "stopId": "3002",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 15,
+          "stopId": "35",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 16,
+          "stopId": "36",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 17,
+          "stopId": "3253",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 18,
+          "stopId": "155",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 19,
+          "stopId": "1549",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 20,
+          "stopId": "43",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 21,
+          "stopId": "1551",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 22,
+          "stopId": "12983",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 23,
+          "stopId": "1568",
+          "sectionFare": 30,
+          "section": 1
+        },
+        {
+          "seq": 24,
+          "stopId": "1546",
+          "sectionFare": 30,
+          "section": 1
+        }
+      ],
+      "defaultName": "SP11-去程-1",
+      "deleted": false,
+      "destTc": "小西灣 (藍灣半島)",
+      "fullFare": 30,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "SP11-去程-1",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "patternId": "",
+      "routeId": "SP11",
+      "serviceType": "c4kzq2",
+      "tripKey": "SP11|O|c4kzq2",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:29:31.360Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "SP12|O|c4mhj8": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "003874",
+          "sectionFare": 28.4,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.32302,
+            "lng": 114.193,
+            "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
+            "nameSc": "啟德體育園, 宋皇臺道",
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "numId": "3874",
+            "stopId": "003874",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 2,
+          "stopId": "10000421",
+          "sectionFare": 28.4,
+          "section": 1
+        }
+      ],
+      "defaultName": "SP12-去程-1",
+      "deleted": false,
+      "destTc": "皇崗口岸",
+      "fullFare": 28.4,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "SP12-去程-1",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "patternId": "",
+      "routeId": "SP12",
+      "serviceType": "c4mhj8",
+      "tripKey": "SP12|O|c4mhj8",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:30:26.382Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
     "SP2A|O|czav0v": {
       "bound": "O",
       "customStops": [
@@ -33948,6 +34223,360 @@
       "tripLabel": "正常路線",
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:10:09.618Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "R11|O|c4nqf1": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "12351",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 2,
+          "stopId": "10240",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 3,
+          "stopId": "4105",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 4,
+          "stopId": "4047",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 5,
+          "stopId": "7036",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 6,
+          "stopId": "4018",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 7,
+          "stopId": "745",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 8,
+          "stopId": "9012",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 9,
+          "stopId": "9014",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 10,
+          "stopId": "8058",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 11,
+          "stopId": "276",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 12,
+          "stopId": "12909",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 13,
+          "stopId": "137",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 14,
+          "stopId": "297",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 15,
+          "stopId": "221",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 16,
+          "stopId": "222",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 17,
+          "stopId": "223",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 18,
+          "stopId": "672",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 19,
+          "stopId": "179",
+          "sectionFare": 39.8,
+          "section": 1
+        }
+      ],
+      "defaultName": "R11-去程-1",
+      "deleted": false,
+      "destTc": "北角碼頭",
+      "fullFare": 39.8,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "R11-去程-1",
+      "origTc": "迪士尼樂園",
+      "patternId": "",
+      "routeId": "R11",
+      "serviceType": "c4nqf1",
+      "tripKey": "R11|O|c4nqf1",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:31:26.149Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "R22|O|c4op8h": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "12351",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 2,
+          "stopId": "10240",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 3,
+          "stopId": "10000345",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 4,
+          "stopId": "4248",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 5,
+          "stopId": "1321",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 6,
+          "stopId": "1322",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 7,
+          "stopId": "4135",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 8,
+          "stopId": "4136",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 9,
+          "stopId": "4137",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 10,
+          "stopId": "817",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 11,
+          "stopId": "4139",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 12,
+          "stopId": "4185",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 13,
+          "stopId": "820",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 14,
+          "stopId": "13332",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 15,
+          "stopId": "12497",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 16,
+          "stopId": "823",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 17,
+          "stopId": "1150",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 18,
+          "stopId": "8318",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 19,
+          "stopId": "1151",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 20,
+          "stopId": "4087",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 21,
+          "stopId": "712",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 22,
+          "stopId": "1081",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 23,
+          "stopId": "1082",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 24,
+          "stopId": "1083",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 25,
+          "stopId": "1326",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 26,
+          "stopId": "002662",
+          "sectionFare": 39.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.30017,
+            "lng": 114.23853,
+            "nameEn": "St. Antonius Girls' College, Lei Yue Mun Road",
+            "nameSc": "聖安當女書院, 鯉魚門道",
+            "nameTc": "聖安當女書院, 鯉魚門道",
+            "numId": "2662",
+            "stopId": "002662",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 27,
+          "stopId": "002663",
+          "sectionFare": 39.8,
+          "section": 1,
+          "apiStopMeta": {
+            "lat": 22.29775,
+            "lng": 114.23937,
+            "nameEn": "Yau Tong Estate, Lei Yue Mun Road",
+            "nameSc": "油塘邨, 鯉魚門道",
+            "nameTc": "油塘邨, 鯉魚門道",
+            "numId": "2663",
+            "stopId": "002663",
+            "subTc": ""
+          }
+        },
+        {
+          "seq": 28,
+          "stopId": "12368",
+          "sectionFare": 39.8,
+          "section": 1
+        },
+        {
+          "seq": 29,
+          "stopId": "13074",
+          "sectionFare": 39.8,
+          "section": 1
+        }
+      ],
+      "defaultName": "R22-去程-1",
+      "deleted": false,
+      "destTc": "油塘",
+      "fullFare": 39.8,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "R22-去程-1",
+      "origTc": "迪士尼樂園",
+      "patternId": "",
+      "routeId": "R22",
+      "serviceType": "c4op8h",
+      "tripKey": "R22|O|c4op8h",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:32:05.790Z",
       "updatedBy": "Ken",
       "viaText": "",
       "customSeqNo": ""
