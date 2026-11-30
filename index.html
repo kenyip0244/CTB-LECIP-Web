@@ -6675,5 +6675,32 @@ runBootSequence(false);
   }
 </style>
 <!-- === MATTE SCREEN EFFECT END === -->
+<!-- === HIDE INNER VIRTUAL FRAME START === -->
+<style>
+  /* 開啟實機殼時，徹底隱藏 #deviceFrame 原本的虛擬外框與頂部感應器列 */
+  html.lecip-bezel-on #deviceFrame {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #000 !important;
+    box-shadow: none !important;
+  }
+  html.lecip-bezel-on #deviceFrame > div:first-child:not(#screenBox) {
+    display: none !important;
+  }
+  html.lecip-bezel-on #screenBox {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+</style>
+<!-- === HIDE INNER VIRTUAL FRAME END === -->
 </body>
 </html>
