@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-29T15:21:46.604Z",
+  "updatedAt": "2026-11-30T10:14:45.203Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -564,6 +564,7 @@
     "1150": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1504_A.mp3",
     "1151": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1498_A.mp3",
     "1152": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1797_A.mp3",
+    "1158": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1988_A.mp3",
     "1164": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1482_a.mp3",
     "1167": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1469_A.mp3",
     "1171": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1929_A.mp3",
@@ -614,6 +615,8 @@
     "1237": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1897_A.mp3",
     "1238": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1894_A.mp3",
     "1243": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1180_A.mp3",
+    "1251": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1991_A.mp3",
+    "1260": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1991_A.mp3",
     "1269": "audio/stops/H3H4Stanley Plaza.mp3",
     "1277": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1401_a.mp3",
     "1278": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1402_a.mp3",
@@ -1018,6 +1021,7 @@
     "9727": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1893_A.mp3",
     "9761": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1935_A.mp3",
     "9772": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1913_A.mp3",
+    "9905": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1991_A.mp3",
     "10001": "audio/stops/Hong Kong Sea School.mp3",
     "10010": "audio/stops/H3H4Stanley Plaza.mp3",
     "10208": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1973_A.mp3",
@@ -13612,6 +13616,38 @@
       "heardEn": "Tate's Cairn Tunnel Bus-Bus Interchange",
       "note": "",
       "updatedBy": "Ken"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1988_A.mp3": {
+      "stopId": "1158",
+      "stopIds": [
+        "1158"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "嘉湖山莊麗湖居",
+      "heardEn": "Lynwood Court Kingswood Villas",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1991_A.mp3": {
+      "stopId": "1251",
+      "stopIds": [
+        "1251",
+        "1260",
+        "9905"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "multi",
+      "heardTc": "天瑞邨",
+      "heardEn": "Tin Shui Estate",
+      "note": "",
+      "updatedBy": "Matthew"
     },
     "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1900_A.mp3": {
       "stopId": "1203",
@@ -27354,6 +27390,34 @@
       "updatedBy": "Ken"
     },
     {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1988_A.mp3",
+      "stopIds": [
+        "1158"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-30T07:17:51.159Z",
+      "updatedBy": "Matthew"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1991_A.mp3",
+      "stopIds": [
+        "1251",
+        "1260",
+        "9905"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-11-30T07:18:27.156Z",
+      "updatedBy": "Matthew"
+    },
+    {
       "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1900_A.mp3",
       "stopIds": [
         "1203"
@@ -33592,24 +33656,7 @@
       "customSeqNo": ""
     },
     "SP10|O|czgxtn": {
-      "tripKey": "SP10|O|czgxtn",
-      "name": "SP10-去程-1",
-      "defaultName": "SP10-去程-1",
-      "tripLabel": "正常路線",
-      "routeId": "SP10",
       "bound": "O",
-      "serviceType": "czgxtn",
-      "patternId": "",
-      "labelCleared": false,
-      "destTc": "中環 (港澳碼頭",
-      "origTc": "啟德體育園, 宋皇臺道",
-      "fullFare": 25.8,
-      "tripType": "normal",
-      "viaText": "",
-      "isManual": true,
-      "deleted": false,
-      "updatedAt": "2026-11-29T15:21:45.418Z",
-      "updatedBy": "Ken",
       "customStops": [
         {
           "seq": 1,
@@ -33617,14 +33664,14 @@
           "sectionFare": 25.8,
           "section": 1,
           "apiStopMeta": {
-            "stopId": "3874",
-            "numId": "3874",
-            "nameTc": "啟德體育園, 宋皇臺道",
-            "subTc": "",
+            "lat": 22.323022812091,
+            "lng": 114.19300334053,
             "nameEn": "Kai Tak Sports Park, Sung Wong Toi Road",
             "nameSc": "启德体育园, 宋皇台道",
-            "lat": 22.323022812091,
-            "lng": 114.19300334053
+            "nameTc": "啟德體育園, 宋皇臺道",
+            "numId": "3874",
+            "stopId": "3874",
+            "subTc": ""
           }
         },
         {
@@ -33639,14 +33686,14 @@
           "sectionFare": 25.8,
           "section": 1,
           "apiStopMeta": {
-            "stopId": "2568",
-            "numId": "2568",
-            "nameTc": "百德新街, 告士打道",
-            "subTc": "",
+            "lat": 22.282502402091,
+            "lng": 114.18503389053,
             "nameEn": "Paterson Street, Gloucester Road",
             "nameSc": "百德新街, 告士打道",
-            "lat": 22.282502402091,
-            "lng": 114.18503389053
+            "nameTc": "百德新街, 告士打道",
+            "numId": "2568",
+            "stopId": "2568",
+            "subTc": ""
           }
         },
         {
@@ -33655,14 +33702,14 @@
           "sectionFare": 25.8,
           "section": 1,
           "apiStopMeta": {
-            "stopId": "2563",
-            "numId": "2563",
-            "nameTc": "馬師道, 告士打道",
-            "subTc": "",
+            "lat": 22.280426062091,
+            "lng": 114.17971701053,
             "nameEn": "Marsh Road, Gloucester Road",
             "nameSc": "马师道, 告士打道",
-            "lat": 22.280426062091,
-            "lng": 114.17971701053
+            "nameTc": "馬師道, 告士打道",
+            "numId": "2563",
+            "stopId": "2563",
+            "subTc": ""
           }
         },
         {
@@ -33671,14 +33718,14 @@
           "sectionFare": 25.8,
           "section": 1,
           "apiStopMeta": {
-            "stopId": "2419",
-            "numId": "2419",
-            "nameTc": "六國酒店, 告士打道",
-            "subTc": "",
+            "lat": 22.279008442091,
+            "lng": 114.17233107053,
             "nameEn": "Gloucester Luk Kwok, Gloucester Road",
             "nameSc": "六国酒店, 告士打道",
-            "lat": 22.279008442091,
-            "lng": 114.17233107053
+            "nameTc": "六國酒店, 告士打道",
+            "numId": "2419",
+            "stopId": "2419",
+            "subTc": ""
           }
         },
         {
@@ -33687,14 +33734,14 @@
           "sectionFare": 25.8,
           "section": 1,
           "apiStopMeta": {
-            "stopId": "2448",
-            "numId": "2448",
-            "nameTc": "循道衛理大廈, 軒尼詩道",
-            "subTc": "",
+            "lat": 22.277587912091,
+            "lng": 114.16981359053,
             "nameEn": "Methodist House, Hennessy Road",
             "nameSc": "循道卫理大厦, 轩尼诗道",
-            "lat": 22.277587912091,
-            "lng": 114.16981359053
+            "nameTc": "循道衛理大廈, 軒尼詩道",
+            "numId": "2448",
+            "stopId": "2448",
+            "subTc": ""
           }
         },
         {
@@ -33727,17 +33774,34 @@
           "sectionFare": 25.8,
           "section": 1,
           "apiStopMeta": {
-            "stopId": "1027",
-            "numId": "1027",
-            "nameTc": "中環 (港澳碼頭)",
-            "subTc": "",
+            "lat": 22.288274152091,
+            "lng": 114.15042248053,
             "nameEn": "Central (Macao Ferry)",
             "nameSc": "中环 (港澳码头)",
-            "lat": 22.288274152091,
-            "lng": 114.15042248053
+            "nameTc": "中環 (港澳碼頭)",
+            "numId": "1027",
+            "stopId": "1027",
+            "subTc": ""
           }
         }
       ],
+      "defaultName": "SP10-去程-1",
+      "deleted": false,
+      "destTc": "中環 (港澳碼頭)",
+      "fullFare": 25.8,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "SP10-去程-1",
+      "origTc": "啟德體育園, 宋皇臺道",
+      "patternId": "",
+      "routeId": "SP10",
+      "serviceType": "czgxtn",
+      "tripKey": "SP10|O|czgxtn",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:14:06.731Z",
+      "updatedBy": "Ken",
+      "viaText": "",
       "customSeqNo": ""
     },
     "SP2A|O|czav0v": {
