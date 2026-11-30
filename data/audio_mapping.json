@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-11-30T10:34:15.688Z",
+  "updatedAt": "2026-11-30T10:36:29.661Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -34577,6 +34577,76 @@
       "tripLabel": "正常路線",
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:32:05.790Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "X1|I|c4tvaw": {
+      "bound": "I",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "926",
+          "sectionFare": 6.1,
+          "section": 1
+        },
+        {
+          "seq": 2,
+          "stopId": "13309",
+          "sectionFare": 6.1,
+          "section": 1
+        }
+      ],
+      "defaultName": "X1-回程-1",
+      "deleted": false,
+      "destTc": "機場博覽館",
+      "fullFare": 6.1,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "X1-回程-1",
+      "origTc": "東涌站",
+      "patternId": "",
+      "routeId": "X1",
+      "serviceType": "c4tvaw",
+      "tripKey": "X1|I|c4tvaw",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:36:03.781Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
+    "X1|O|c4t00m": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "13309",
+          "sectionFare": 6.1,
+          "section": 1
+        },
+        {
+          "seq": 2,
+          "stopId": "926",
+          "sectionFare": 6.1,
+          "section": 1
+        }
+      ],
+      "defaultName": "X1-去程-1",
+      "deleted": false,
+      "destTc": "東涌站",
+      "fullFare": 6.1,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "X1-去程-1",
+      "origTc": "機場博覽館",
+      "patternId": "",
+      "routeId": "X1",
+      "serviceType": "c4t00m",
+      "tripKey": "X1|O|c4t00m",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2026-11-30T10:35:25.694Z",
       "updatedBy": "Ken",
       "viaText": "",
       "customSeqNo": ""
