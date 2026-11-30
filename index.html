@@ -3772,9 +3772,19 @@ function initOrUpdateTrainingMap() {
 
   // 繪製路線藍線（外白框＋內鮮藍）
   _trainRouteLayer = L.layerGroup().addTo(_trainMap);
-  if (routePts.length >= 2) {
-    L.polyline(routePts, { color: '#ffffff', weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
-    L.polyline(routePts, { color: '#0068FF', weight: 5, opacity: 0.96, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
+  const _curTripObj = state.selectedTrip || state.activeTrip || state.currentTrip || state.trip || null;
+  const _rawWp = _curTripObj?.routeWaypoints;
+  const _wpList = Array.isArray(_rawWp)
+    ? _rawWp
+    : (_rawWp && typeof _rawWp === 'object' ? Object.keys(_rawWp).sort((a, b) => Number(a) - Number(b)).map(k => _rawWp[k]) : []);
+  const _validWp = _wpList
+    .filter(p => Array.isArray(p) && p.length >= 2 && Number.isFinite(Number(p[0])) && Number.isFinite(Number(p[1])))
+    .map(p => [Number(p[0]), Number(p[1])]);
+  const _drawPts = _validWp.length >= 2 ? _validWp : routePts;
+
+  if (_drawPts.length >= 2) {
+    L.polyline(_drawPts, { color: '#ffffff', weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
+    L.polyline(_drawPts, { color: '#0068FF', weight: 5, opacity: 0.96, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
   }
 
   // 繪製沿途巴士站點（高亮即將到達嘅站）
