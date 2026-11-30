@@ -945,7 +945,14 @@ function speakWebSpeechAsync(tcText, enText, scText, seqToken) {
       const speakNext = () => {
         if (seqToken !== audioPlaySeqId || idx >= items.length) { resolve(); return; }
         const it = items[idx++];
-        const u = new SpeechSynthesisUtterance(it.text);
+        const cleanTtsText = (raw) => {
+          const s = String(raw || '').trim();
+          if (/乘客|請|多謝|合作|原諒|安全|扶手|please|thank|passengers|attention/i.test(s)) return s;
+          const m = s.match(/^((?:下一站|即将到达|即將到達|Next stop)[：:，,\s]*)?(.*)$/i);
+          if (!m) return s;
+          return (m[1] || '') + (m[2] || '').split(/[,，]/)[0].trim();
+        };
+        const u = new SpeechSynthesisUtterance(cleanTtsText(it.text));
         u.lang = it.lang;
         if (it.voice) u.voice = it.voice;
         u.volume = state.volume;
