@@ -3780,11 +3780,54 @@ function initOrUpdateTrainingMap() {
   const _validWp = _wpList
     .filter(p => Array.isArray(p) && p.length >= 2 && Number.isFinite(Number(p[0])) && Number.isFinite(Number(p[1])))
     .map(p => [Number(p[0]), Number(p[1])]);
-  const _drawPts = _validWp.length >= 2 ? _validWp : routePts;
 
-  if (_drawPts.length >= 2) {
-    L.polyline(_drawPts, { color: '#ffffff', weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
-    L.polyline(_drawPts, { color: '#0068FF', weight: 5, opacity: 0.96, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
+  const _renderBlueLine = (pts) => {
+    if (!_trainRouteLayer || !Array.isArray(pts) || pts.length < 2) return;
+    _trainRouteLayer.clearLayers();
+    L.polyline(pts, { color: '#ffffff', weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
+    L.polyline(pts, { color: '#0068FF', weight: 5, opacity: 0.96, lineCap: 'round', lineJoin: 'round' }).addTo(_trainRouteLayer);
+  };
+
+  if (_validWp.length >= 2) {
+    _renderBlueLine(_validWp);
+  } else if (routePts.length >= 2) {
+    window._osrmRouteCache = window._osrmRouteCache || {};
+    const _cacheKey = routePts.map(p => `${Number(p[0]).toFixed(4)},${Number(p[1]).toFixed(4)}`).join('|');
+    if (window._osrmRouteCache[_cacheKey]) {
+      _renderBlueLine(window._osrmRouteCache[_cacheKey]);
+    } else {
+      // 先畫直線頂住，同時背景向 OSRM 拎真實貼路走線
+      _renderBlueLine(routePts);
+      const _layerRef = _trainRouteLayer;
+      (async () => {
+        try {
+          // 若車站數過多，自動分段請求再拼合
+          const CHUNK = 35;
+          const snapped = [];
+          for (let i = 0; i < routePts.length - 1; i += (CHUNK - 1)) {
+            const slice = routePts.slice(i, i + CHUNK);
+            if (slice.length < 2) break;
+            const coords = slice.map(p => `${Number(p[1]).toFixed(5)},${Number(p[0]).toFixed(5)}`).join(';');
+            const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const geom = data?.routes?.[0]?.geometry?.coordinates;
+            if (Array.isArray(geom) && geom.length >= 2) {
+              geom.forEach((c, idx) => {
+                if (snapped.length > 0 && idx === 0) return;
+                snapped.push([c[1], c[0]]);
+              });
+            }
+          }
+          if (snapped.length >= 2) {
+            window._osrmRouteCache[_cacheKey] = snapped;
+            if (_trainMap && _trainRouteLayer === _layerRef) {
+              _renderBlueLine(snapped);
+            }
+          }
+        } catch (_) {}
+      })();
+    }
   }
 
   // 繪製沿途巴士站點（高亮即將到達嘅站）
