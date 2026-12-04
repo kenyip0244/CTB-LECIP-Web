@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-04T15:35:32.727Z",
+  "updatedAt": "2026-12-04T15:36:09.964Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -31914,10 +31914,11 @@
       "routes": [],
       "tripNames": [
         "A17-機場 (地面運輸中心)-1",
-        "A23-機場 (地面運輸中心)-1"
+        "A23-機場 (地面運輸中心)-1",
+        "A25S-去程-1"
       ],
       "note": "",
-      "updatedAt": "2026-11-24T14:59:00.283Z",
+      "updatedAt": "2026-12-04T15:36:09.040Z",
       "updatedBy": "Ken"
     },
     {
