@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-12T02:04:11.684Z",
+  "updatedAt": "2026-12-13T01:38:57.115Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -47,6 +47,7 @@
     "64": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1215_A.mp3",
     "74": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1317_A.mp3",
     "75": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1318_A.mp3",
+    "81": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2265_A.mp3",
     "82": "audio/stops/H3H4Stanley Village.mp3",
     "84": "audio/stops/St Stephens College.mp3",
     "87": "audio/stops/St Stephens College.mp3",
@@ -265,6 +266,7 @@
     "453": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2168_A.mp3",
     "454": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2169_A.mp3",
     "457": "audio/stops/South Horizons.mp3",
+    "458": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2262_A.mp3",
     "462": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2160_a.mp3",
     "467": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1139_A.mp3",
     "471": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1009_A.mp3",
@@ -358,6 +360,10 @@
     "645": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1161_a.mp3",
     "646": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1160_A.mp3",
     "647": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1031_A.mp3",
+    "648": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2243_A.mp3",
+    "649": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2250_A.mp3",
+    "650": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2244_A.mp3",
+    "652": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2246_A.mp3",
     "657": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1285_A.mp3",
     "659": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2210_A.mp3",
     "661": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1374_A.mp3",
@@ -765,7 +771,7 @@
     "1419": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1754_A.mp3",
     "1422": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1734_A.mp3",
     "1435": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1281_a.mp3",
-    "1439": "audio/stops/Zetland Street.mp3",
+    "1439": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2707_a.mp3",
     "1441": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1032_A.mp3",
     "1452": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1097_A.mp3",
     "1453": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1103_A.mp3",
@@ -786,6 +792,9 @@
     "1510": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1126_A.mp3",
     "1511": "audio/stops/Peel Street.mp3",
     "1513": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1289_A.mp3",
+    "1538": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2244_A.mp3",
+    "1539": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2250_A.mp3",
+    "1540": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2255_A.mp3",
     "1546": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1382_a.mp3",
     "1549": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1222_A.mp3",
     "1551": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1225_a.mp3",
@@ -16259,6 +16268,113 @@
       "note": "",
       "updatedBy": "Human"
     },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2243_A.mp3": {
+      "stopId": "648",
+      "stopIds": [
+        "648"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "聚豪居",
+      "heardEn": "Royal Garden",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2244_A.mp3": {
+      "stopId": "1538",
+      "stopIds": [
+        "1538",
+        "650"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "multi",
+      "heardTc": "曼克頓大廈",
+      "heardEn": "Manhattan Tower",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2246_A.mp3": {
+      "stopId": "652",
+      "stopIds": [
+        "652"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "明慧園",
+      "heardEn": "Ming Wai Garden",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2250_A.mp3": {
+      "stopId": "1539",
+      "stopIds": [
+        "1539",
+        "649"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "multi",
+      "heardTc": "南山別墅",
+      "heardEn": "Monte Verde",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2255_A.mp3": {
+      "stopId": "1540",
+      "stopIds": [
+        "1540"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "淺水灣道 16 號",
+      "heardEn": "16 Repulse Bay Road",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2262_A.mp3": {
+      "stopId": "458",
+      "stopIds": [
+        "458"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "海怡半島美暉閣",
+      "heardEn": "Mei Fai Court South Horizons",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2265_A.mp3": {
+      "stopId": "81",
+      "stopIds": [
+        "81"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "赤柱正灘",
+      "heardEn": "Stanley Main Beach",
+      "note": "",
+      "updatedBy": "Matthew"
+    },
     "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2203_A.mp3": {
       "stopId": "1133",
       "stopIds": [
@@ -16717,6 +16833,21 @@
       "scope": "single",
       "heardTc": "合明工廠大廈",
       "heardEn": "Hop Ming Factory Building",
+      "note": "",
+      "updatedBy": "Ken"
+    },
+    "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2707_a.mp3": {
+      "stopId": "1439",
+      "stopIds": [
+        "1439"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "scope": "single",
+      "heardTc": "泄蘭街",
+      "heardEn": "Zetland Street",
       "note": "",
       "updatedBy": "Ken"
     },
@@ -17187,8 +17318,7 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -18382,8 +18512,7 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H2",
-        "H20"
+        "H2"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -18870,8 +18999,7 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -29649,7 +29777,7 @@
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-12-03T12:34:10.489Z",
+      "updatedAt": "2026-12-13T01:17:47.738Z",
       "updatedBy": "Ken"
     },
     {
@@ -30036,7 +30164,7 @@
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-12-03T12:59:54.970Z",
+      "updatedAt": "2026-12-13T01:18:09.247Z",
       "updatedBy": "Ken"
     },
     {
@@ -32149,6 +32277,99 @@
       "updatedBy": "Human"
     },
     {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2243_A.mp3",
+      "stopIds": [
+        "648"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T05:37:15.617Z",
+      "updatedBy": "Matthew"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2244_A.mp3",
+      "stopIds": [
+        "1538",
+        "650"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T05:37:27.460Z",
+      "updatedBy": "Matthew"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2246_A.mp3",
+      "stopIds": [
+        "652"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T05:43:22.372Z",
+      "updatedBy": "Matthew"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2250_A.mp3",
+      "stopIds": [
+        "1539",
+        "649"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T05:45:55.896Z",
+      "updatedBy": "Matthew"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2255_A.mp3",
+      "stopIds": [
+        "1540"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T05:46:43.370Z",
+      "updatedBy": "Matthew"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2262_A.mp3",
+      "stopIds": [
+        "458"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T05:52:22.979Z",
+      "updatedBy": "Matthew"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2265_A.mp3",
+      "stopIds": [
+        "81"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T05:52:52.085Z",
+      "updatedBy": "Matthew"
+    },
+    {
       "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2203_A.mp3",
       "stopIds": [
         "1133"
@@ -32547,6 +32768,19 @@
       "tripNames": [],
       "note": "",
       "updatedAt": "2026-11-24T11:51:59.236Z",
+      "updatedBy": "Ken"
+    },
+    {
+      "audioPath": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/2707_a.mp3",
+      "stopIds": [
+        "1439"
+      ],
+      "routeMode": "all",
+      "routes": [],
+      "tripMode": "all",
+      "tripNames": [],
+      "note": "",
+      "updatedAt": "2026-12-12T02:04:39.684Z",
       "updatedBy": "Ken"
     },
     {
@@ -32960,13 +33194,12 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-30T10:33:43.262Z",
+      "updatedAt": "2026-11-26T09:48:23.477Z",
       "updatedBy": "Ken"
     },
     {
@@ -34007,13 +34240,12 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H2",
-        "H20"
+        "H2"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-30T10:33:43.262Z",
+      "updatedAt": "2026-11-26T10:11:59.357Z",
       "updatedBy": "Ken"
     },
     {
@@ -34433,13 +34665,12 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-30T10:33:43.262Z",
+      "updatedAt": "2026-11-26T09:50:35.915Z",
       "updatedBy": "Ken"
     },
     {
@@ -35789,10 +36020,11 @@
       "routes": [],
       "tripNames": [
         "A17-機場 (地面運輸中心)-1",
-        "A23-機場 (地面運輸中心)-1"
+        "A23-機場 (地面運輸中心)-1",
+        "A25S-去程-1"
       ],
       "note": "",
-      "updatedAt": "2026-11-24T14:59:00.283Z",
+      "updatedAt": "2026-12-04T15:36:09.040Z",
       "updatedBy": "Ken"
     },
     {
@@ -35818,295 +36050,26 @@
       "updatedBy": "Ken"
     }
   ],
-  "specialBroadcasts": [
-    {
-      "audioPath": "audio/stops/H2 arr STF.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "360"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T10:10:20.738Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/H2K_return.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "219",
-        "1331",
-        "10000065",
-        "10000140",
-        "7041",
-        "4025",
-        "1279",
-        "10000344",
-        "9015"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2K"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T11:14:33.851Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/H2K arr STF.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "360"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2K"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "中環碼頭 - 天星小輪",
-      "lat": 22.286702,
-      "lng": 114.160186,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T11:29:08.596Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/CTB Peak route.mp3",
-      "kind": "location",
-      "stopIds": [],
-      "routeMode": "all",
-      "routes": [],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": 22.353567,
-      "lng": 114.082492,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-28T13:01:36.912Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/+Approaching Airport.mp3",
-      "kind": "location",
-      "stopIds": [],
-      "routeMode": "all",
-      "routes": [],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": 22.29273,
-      "lng": 113.938648,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-28T13:26:32.798Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/Safety announcement from CTB HONG KONG CITYSIGHTSEEING.mp3",
-      "kind": "random_all",
-      "stopIds": [],
-      "routeMode": "specific",
-      "routes": [
-        "H1",
-        "H2",
-        "H2K",
-        "H3",
-        "H4"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-29T02:52:08.553Z",
-      "updatedBy": "Ken"
-    }
-  ],
+  "specialBroadcasts": [],
   "tripNames": {
     "50R|O|cz42kv": {
       "bound": "O",
-      "customStops": [
-        {
-          "seq": 1,
-          "stopId": "2837",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.302319802091,
-            "lng": 114.18272304053,
-            "nameEn": "Hong Kong Coliseum",
-            "nameSc": "香港体育馆",
-            "nameTc": "香港體育館",
-            "numId": "2837",
-            "stopId": "2837",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 2,
-          "stopId": "3359",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.357549202091,
-            "lng": 114.01974185053,
-            "nameEn": "Tuen Mun Road Bus-Bus Interchange (Upper Level), Tuen Mun Road",
-            "nameSc": "屯门公路巴士转乘站(上层), 屯门公路",
-            "nameTc": "屯門公路巴士轉乘站(上層), 屯門公路",
-            "numId": "3359",
-            "stopId": "3359",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 3,
-          "stopId": "9819",
-          "sectionFare": 27.2,
-          "section": 1
-        },
-        {
-          "seq": 4,
-          "stopId": "9825",
-          "sectionFare": 27.2,
-          "section": 1
-        },
-        {
-          "seq": 5,
-          "stopId": "3431",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.413265072091,
-            "lng": 113.97983169053,
-            "nameEn": "Fu Tei, Tuen Mun Road",
-            "nameSc": "虎地, 屯门公路",
-            "nameTc": "虎地, 屯門公路",
-            "numId": "3431",
-            "stopId": "3431",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 6,
-          "stopId": "3351",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.415444592091,
-            "lng": 113.97967649053,
-            "nameEn": "Ng Lau Road, Lam Tei Interchange",
-            "nameSc": "五柳路, 蓝地交汇处",
-            "nameTc": "五柳路, 藍地交匯處",
-            "numId": "3351",
-            "stopId": "3351",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 7,
-          "stopId": "3209",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.414752742091,
-            "lng": 113.97739414053,
-            "nameEn": "Yan Tin Estate, Tsing Lun Road",
-            "nameSc": "欣田邨, 青麟路",
-            "nameTc": "欣田邨, 青麟路",
-            "numId": "3209",
-            "stopId": "3209",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 8,
-          "stopId": "10000011",
-          "sectionFare": 27.2,
-          "section": 1
-        },
-        {
-          "seq": 9,
-          "stopId": "3767",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.411996442091,
-            "lng": 113.97034985053,
-            "nameEn": "NOVO LAND, Yan Po Road",
-            "nameSc": "NOVO LAND, 欣宝路",
-            "nameTc": "NOVO LAND, 欣寶路",
-            "numId": "3767",
-            "stopId": "3767",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 10,
-          "stopId": "3752",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.412839772091,
-            "lng": 113.96863947053,
-            "nameEn": "Wo Tin Estate",
-            "nameSc": "和田邨",
-            "nameTc": "和田邨",
-            "numId": "3752",
-            "stopId": "3752",
-            "subTc": ""
-          }
-        }
-      ],
       "defaultName": "50R-去程-1",
       "deleted": false,
-      "destTc": "和田邨",
-      "fullFare": 27.2,
+      "destTc": "去程",
       "isManual": true,
-      "labelCleared": false,
       "name": "50R-去程-1",
-      "origTc": "香港體育館",
-      "patternId": "",
+      "origTc": "",
       "routeId": "50R",
       "serviceType": "cz42kv",
       "tripKey": "50R|O|cz42kv",
       "tripLabel": "正常路線",
       "tripType": "normal",
-      "updatedAt": "2026-12-02T13:20:05.567Z",
+      "updatedAt": "2026-11-29T15:07:49.903Z",
       "updatedBy": "Ken",
       "viaText": "",
-      "customSeqNo": ""
+      "customSeqNo": "",
+      "fullFare": null
     },
     "73|I|1": {
       "bound": "I",
@@ -36939,7 +36902,6 @@
     },
     "A25S|O|c4elyf": {
       "bound": "O",
-      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -37004,7 +36966,8 @@
       "tripType": "normal",
       "updatedAt": "2026-12-01T03:12:57.689Z",
       "updatedBy": "成員-30vp",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "A25|O|1": {
       "bound": "O",
@@ -37926,6 +37889,7 @@
     },
     "H20|O|c4qruz": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -37968,8 +37932,7 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T12:13:08.512Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "H4|O|cfgv2z": {
       "bound": "O",
@@ -38127,6 +38090,7 @@
     },
     "SP5B|O|czdb71": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -38275,11 +38239,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:16:06.722Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP9|O|czexvv": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -38518,11 +38482,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:17:36.456Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP10|O|czgxtn": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -38667,11 +38631,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:14:06.731Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP11|O|c4kzq2": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -38844,11 +38808,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:29:31.360Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP12|O|c4mhj8": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -38887,13 +38851,13 @@
       "tripKey": "SP12|O|c4mhj8",
       "tripLabel": "正常路線",
       "tripType": "normal",
-      "updatedAt": "2026-12-02T13:20:36.342Z",
+      "updatedAt": "2026-11-30T10:30:26.382Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP2A|O|czav0v": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -38976,11 +38940,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:14:50.687Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP2|O|cz5tz3": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -39037,11 +39001,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:10:09.618Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "R11|O|c4nqf1": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -39174,11 +39138,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:31:26.149Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "R22|O|c4op8h": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -39391,11 +39355,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:32:05.790Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "X1|I|c4tvaw": {
       "bound": "I",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -39426,11 +39390,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:36:03.781Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "X1|O|c4t00m": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -39461,8 +39425,7 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:35:25.694Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     }
   }
 }
