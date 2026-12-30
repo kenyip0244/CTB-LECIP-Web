@@ -465,6 +465,7 @@ const state = {
   lastGpsPos: null,
   gpsWatchId: null,
   gpsSpeedKmh: 0,
+  smoothedGpsSpeedKmh: null,
   lastGpsSpeedKmh: 0,
   lastGpsTimeMs: 0,
   gpsLat: null,
@@ -475,6 +476,12 @@ const state = {
   etaLastFetchMs: 0,
   etaLastLat: null,
   etaLastLng: null,
+  etaCurBaseSec: null,
+  etaCurDistM: null,
+  etaCurLastFetchMs: 0,
+  etaCurLastLat: null,
+  etaCurLastLng: null,
+  osrmRouteCache: null,
   gpsArrivedCur: false,
   gpsMinDistToCur: Infinity,
   stopProgressPct: 25,
@@ -2290,7 +2297,19 @@ function startGpsTracking() {
       state.lastGpsPos = { lat: latitude, lng: longitude };
       state.gpsLat = latitude;
       state.gpsLng = longitude;
-      const kmh = typeof speed === 'number' && !Number.isNaN(speed) ? Math.round(speed * 3.6) : 0;
+      const rawSpeedKmh = typeof speed === 'number' && Number.isFinite(speed) && speed >= 0 ? speed * 3.6 : null;
+      const kmh = rawSpeedKmh != null ? Math.round(rawSpeedKmh) : 0;
+      if (rawSpeedKmh != null) {
+        if (rawSpeedKmh >= 3) {
+          state.smoothedGpsSpeedKmh = (state.smoothedGpsSpeedKmh == null || state.smoothedGpsSpeedKmh < 3)
+            ? rawSpeedKmh
+            : (state.smoothedGpsSpeedKmh * 0.72 + rawSpeedKmh * 0.28);
+        } else if (state.smoothedGpsSpeedKmh != null) {
+          state.smoothedGpsSpeedKmh *= 0.85;
+        } else {
+          state.smoothedGpsSpeedKmh = 0;
+        }
+      }
 
       if (state.lastGpsTimeMs > 0) {
         const dtSec = Math.max(0.5, (nowMs - state.lastGpsTimeMs) / 1000);
@@ -3464,6 +3483,77 @@ function formatDistanceLabel(meters) {
   return `${m}m`;
 }
 
+// 香港專營巴士路段速度權重：結合 OSRM annotations=duration,distance 推算實際行車秒數
+const ETA_STOP_DWELL_SEC = 18;
+const ETA_HIGHWAY_MIN_LEG_M = 2500;
+
+function calcHkBusSpeedKmhFallback(legDistM, rawSpeedKmh = 0) {
+  if (rawSpeedKmh >= 55 || legDistM >= ETA_HIGHWAY_MIN_LEG_M) return 70; // 高速公路／橋隧（北大嶼山公路、青嶼幹線、西九龍公路、東區走廊、吐露港公路）
+  if (rawSpeedKmh >= 45 || legDistM >= 1200) return 34; // 主幹道／快速接駁路段
+  return 26; // 市區多燈路段（約 22–30 km/h）
+}
+
+function calcHkBusLegSeconds(leg) {
+  const dists = leg?.annotation?.distance;
+  const durs = leg?.annotation?.duration;
+  const legDistM = Number(leg?.distance) || 0;
+  const legDurS = Number(leg?.duration) || 0;
+
+  if (!Array.isArray(dists) || !Array.isArray(durs) || dists.length !== durs.length || dists.length === 0) {
+    const rawKmh = legDurS > 0 ? (legDistM / legDurS) * 3.6 : 0;
+    const targetKmh = calcHkBusSpeedKmhFallback(legDistM, rawKmh);
+    return legDistM > 0 ? (legDistM / (targetKmh / 3.6)) : legDurS;
+  }
+
+  let totalSec = 0;
+  const isHighwayLeg = legDistM >= ETA_HIGHWAY_MIN_LEG_M;
+  for (let i = 0; i < dists.length; i++) {
+    const dm = Number(dists[i]) || 0;
+    const ts = Number(durs[i]) || 0;
+    if (dm <= 0 && ts <= 0) continue;
+    const rawKmh = ts > 0 ? (dm / ts) * 3.6 : 0;
+
+    if (rawKmh >= 58 || (isHighwayLeg && rawKmh >= 48)) {
+      // 高速公路／幹線：香港專營巴士實際營運車速約 65–75 km/h
+      const effKmh = Math.min(75, Math.max(68, rawKmh * 1.05));
+      totalSec += dm / (effKmh / 3.6);
+    } else if (isHighwayLeg && rawKmh >= 35) {
+      // 長途幹道出入閘／收費站／橋隧接駁位
+      const effKmh = Math.max(48, Math.min(64, rawKmh * 1.02));
+      totalSec += dm / (effKmh / 3.6);
+    } else if (isHighwayLeg && rawKmh > 0) {
+      // 長途幹道短暫匝道減速，避免拖低整段高速均速
+      const effKmh = Math.max(36, Math.min(48, rawKmh * 1.05));
+      totalSec += dm / (effKmh / 3.6);
+    } else if (rawKmh >= 38) {
+      // 市區主幹道（如干諾道西、薄扶林道）約 26–32 km/h
+      const effKmh = Math.max(25, Math.min(32, rawKmh * 0.64));
+      totalSec += dm / (effKmh / 3.6);
+    } else {
+      // 市區繁盛／多燈路段約 22–28 km/h
+      const effKmh = Math.max(22, Math.min(28, rawKmh * 0.78 || 24));
+      totalSec += dm > 0 ? (dm / (effKmh / 3.6)) : ts * 1.35;
+    }
+  }
+  return totalSec;
+}
+
+function blendCurrentLegWithGpsSpeed(baseSec, distM) {
+  const safeBase = Math.max(5, Number(baseSec) || 0);
+  if (!state.gpsEnabled || !Number.isFinite(distM) || distM <= 50) return safeBase;
+
+  const spdKmh = Number(state.smoothedGpsSpeedKmh);
+  if (!Number.isFinite(spdKmh) || spdKmh < 8) {
+    // 停燈或低速排隊時以路網基準時間為主，僅加入溫和緩衝避免跳動過大
+    return safeBase + 10;
+  }
+
+  const liveSec = distM / (spdKmh / 3.6);
+  const weight = (spdKmh >= 45 || distM >= 1500) ? 0.45 : 0.30;
+  const blended = liveSec * weight + safeBase * (1 - weight);
+  return Math.max(safeBase * 0.55, Math.min(safeBase * 1.55, blended));
+}
+
 function estimateFallbackEtas(curIdx) {
   const stops = state.tripStops || [];
   if (!stops[curIdx]) return;
@@ -3485,13 +3575,16 @@ function estimateFallbackEtas(curIdx) {
   }
 
   let cumSec = 0;
-  const maxIdx = Math.min(stops.length - 1, curIdx + Math.max(3, (state.stopsPage + 1) * 3));
+  const maxIdx = Math.min(stops.length - 1, curIdx + Math.max(12, (state.stopsPage + 2) * 3));
   for (let i = curIdx; i <= maxIdx; i++) {
     const lat = getStopLat(stops[i]);
     const lng = getStopLng(stops[i]);
     let legDistM = 450;
     if (Number.isFinite(lat) && Number.isFinite(lng) && Number.isFinite(prevLat) && Number.isFinite(prevLng)) {
-      legDistM = Math.round(calcDistanceMeters(prevLat, prevLng, lat, lng) * 1.32);
+      const straightM = calcDistanceMeters(prevLat, prevLng, lat, lng);
+      // 高速直段繞路係數較低，市區較高
+      const detour = straightM >= 2000 ? 1.14 : 1.28;
+      legDistM = Math.round(straightM * detour);
     } else if (i === curIdx && !hasLiveGps && curIdx === 0) {
       legDistM = 0;
     }
@@ -3499,8 +3592,12 @@ function estimateFallbackEtas(curIdx) {
       prevLat = lat;
       prevLng = lng;
     }
-    const legSec = (legDistM / 7.8) + (i > curIdx ? 22 : 0); // 約 28 km/h 市區巴士均速 + 停站
-    cumSec += legSec;
+    const estSpeedKmh = calcHkBusSpeedKmhFallback(legDistM, 0);
+    let legSec = legDistM > 0 ? (legDistM / (estSpeedKmh / 3.6)) : 0;
+    if (i === curIdx && hasLiveGps) {
+      legSec = blendCurrentLegWithGpsSpeed(legSec, legDistM);
+    }
+    cumSec += legSec + (i > curIdx ? ETA_STOP_DWELL_SEC : 0);
     if (!state.etaMap[i] || state.etaMap[i].source !== 'osrm') {
       state.etaMap[i] = {
         mins: Math.max(1, Math.round(cumSec / 60)),
@@ -3517,6 +3614,8 @@ function updateEtaDomInPlace() {
   const curEta = state.etaMap[curIdx];
   const minEl = document.getElementById('etaCurMins');
   const distEl = document.getElementById('etaCurDist');
+  const arrowEl = document.getElementById('etaCurArrow');
+  const isArrived = Boolean(state.gpsEnabled && (state.gpsArrivedCur || state.stopProgressPct >= 100));
   if (minEl && curEta) {
     minEl.textContent = state.lang === 'en' ? `${curEta.mins} min` : `${curEta.mins}分鐘`;
   }
@@ -3534,95 +3633,173 @@ function updateEtaDomInPlace() {
   });
 }
 
+function applyOsrmCacheToEtaMap(curIdx, curLegOverride = null) {
+  const cache = state.osrmRouteCache;
+  if (!cache || !cache.legsByFromIdx) return false;
+
+  const stops = state.tripStops || [];
+  let curBaseSec = 0;
+  let curDistM = 0;
+
+  if (curLegOverride && Number.isFinite(curLegOverride.sec)) {
+    curBaseSec = curLegOverride.sec;
+    curDistM = curLegOverride.distM || 0;
+  } else if (curIdx > 0 && cache.legsByFromIdx[curIdx - 1]) {
+    const prevLeg = cache.legsByFromIdx[curIdx - 1];
+    curDistM = prevLeg.distM;
+    // 若有實時 GPS 距離，依剩餘距離比例縮放基準秒數
+    if (state.gpsEnabled && Number.isFinite(state.gpsDistanceM) && prevLeg.distM > 50) {
+      const ratio = Math.max(0.05, Math.min(1.25, state.gpsDistanceM / prevLeg.distM));
+      curBaseSec = prevLeg.sec * ratio;
+      curDistM = Math.round(state.gpsDistanceM);
+    } else {
+      curBaseSec = prevLeg.sec;
+    }
+  } else if (curIdx === 0 && !curLegOverride) {
+    state.etaMap[0] = { mins: 1, distM: 0, source: 'osrm' };
+  }
+
+  const effCurSec = (curIdx === 0 && !curLegOverride) ? 0 : blendCurrentLegWithGpsSpeed(curBaseSec, curDistM);
+  let cumSec = effCurSec;
+  if (curIdx > 0 || curLegOverride) {
+    state.etaMap[curIdx] = {
+      mins: Math.max(1, Math.round(cumSec / 60)),
+      distM: Math.round(curDistM),
+      source: 'osrm'
+    };
+  }
+
+  for (let i = curIdx; i < stops.length - 1; i++) {
+    const leg = cache.legsByFromIdx[i];
+    if (!leg) break;
+    cumSec += ETA_STOP_DWELL_SEC + leg.sec;
+    state.etaMap[i + 1] = {
+      mins: Math.max(1, Math.round(cumSec / 60)),
+      distM: Math.round(leg.distM),
+      source: 'osrm'
+    };
+  }
+  return true;
+}
+
+async function fetchOsrmRouteLegs(routeKey, stops) {
+  const validStops = [];
+  for (let i = 0; i < stops.length; i++) {
+    const lat = getStopLat(stops[i]);
+    const lng = getStopLng(stops[i]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      validStops.push({ idx: i, lat, lng });
+    }
+  }
+  if (validStops.length < 2) return null;
+
+  // 每次請求最多 35 個站點（避免 URL 過長），分段串接完整路線基準行車秒數
+  const CHUNK_SIZE = 35;
+  const legsByFromIdx = {};
+  for (let start = 0; start < validStops.length - 1; start += (CHUNK_SIZE - 1)) {
+    const slice = validStops.slice(start, start + CHUNK_SIZE);
+    if (slice.length < 2) break;
+    const coords = slice.map(s => `${s.lng.toFixed(6)},${s.lat.toFixed(6)}`).join(';');
+    const url = `https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&annotations=duration,distance`;
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const legs = data?.routes?.[0]?.legs;
+    if (!Array.isArray(legs) || legs.length === 0) return null;
+    for (let li = 0; li < legs.length && (li + 1) < slice.length; li++) {
+      const leg = legs[li];
+      const fromIdx = slice[li].idx;
+      legsByFromIdx[fromIdx] = {
+        distM: Math.round(Number(leg.distance) || 0),
+        rawDurS: Number(leg.duration) || 0,
+        sec: calcHkBusLegSeconds(leg)
+      };
+    }
+  }
+  return { routeKey, legsByFromIdx, fetchedAt: Date.now() };
+}
+
 async function refreshRouteEtas(force = false) {
   if (!state.gpsEnabled || state.routeStage !== 'stops' || !state.tripStops.length) return;
   const curIdx = state.currentStopIdx;
-  estimateFallbackEtas(curIdx);
+  const routeKey = `${state.selectedTrip?.routeId || ''}|${state.selectedTrip?.bound || ''}|${state.selectedTrip?.patternId || ''}`;
+  const hasLiveGps = state.gpsEnabled && Number.isFinite(state.gpsLat) && Number.isFinite(state.gpsLng);
+  const now = Date.now();
+
+  // 先用現有 OSRM 路網快取套用實時車速平滑，否則使用本地高速／市區估算
+  const curOverride = (state.etaCurBaseSec != null && state.etaLastFetchKey === `${routeKey}|${curIdx}`)
+    ? { sec: state.etaCurBaseSec, distM: state.etaCurDistM }
+    : null;
+  if (state.osrmRouteCache && state.osrmRouteCache.routeKey === routeKey) {
+    applyOsrmCacheToEtaMap(curIdx, curOverride);
+  } else {
+    estimateFallbackEtas(curIdx);
+  }
   updateEtaDomInPlace();
 
-  const now = Date.now();
-  const hasLiveGps = state.gpsEnabled && Number.isFinite(state.gpsLat) && Number.isFinite(state.gpsLng);
-  const fetchKey = `${state.selectedTrip?.routeId || ''}|${state.selectedTrip?.bound || ''}|${curIdx}|p${state.stopsPage}|${hasLiveGps ? 'gps' : 'sim'}`;
+  // 1. 載入並快取整條路線各站之間的 OSRM 基準行車秒數（overview=full&annotations=duration,distance）
+  if (force || !state.osrmRouteCache || state.osrmRouteCache.routeKey !== routeKey) {
+    try {
+      const built = await fetchOsrmRouteLegs(routeKey, state.tripStops);
+      if (built && state.gpsEnabled && state.routeStage === 'stops') {
+        state.osrmRouteCache = built;
+        if (state.currentStopIdx === curIdx) {
+          const freshOverride = (state.etaCurBaseSec != null && state.etaLastFetchKey === `${routeKey}|${curIdx}`)
+            ? { sec: state.etaCurBaseSec, distM: state.etaCurDistM }
+            : null;
+          applyOsrmCacheToEtaMap(curIdx, freshOverride);
+          updateEtaDomInPlace();
+        }
+      }
+    } catch (_) {
+      // 離線或限流時維持本地推算 ETA
+    }
+  }
 
-  if (!force && state.etaLastFetchKey === fetchKey) {
-    const elapsed = now - state.etaLastFetchMs;
-    const movedM = (hasLiveGps && Number.isFinite(state.etaLastLat) && Number.isFinite(state.etaLastLng))
-      ? calcDistanceMeters(state.etaLastLat, state.etaLastLng, state.gpsLat, state.gpsLng)
+  // 2. 實地 GPS 模式下，定時更新「當前 GPS 位置 → 下一站」的 OSRM 路網距離與基準秒數
+  if (!hasLiveGps) return;
+  const curStop = state.tripStops[curIdx];
+  const cLat = getStopLat(curStop);
+  const cLng = getStopLng(curStop);
+  if (!Number.isFinite(cLat) || !Number.isFinite(cLng)) return;
+
+  const curFetchKey = `${routeKey}|${curIdx}`;
+  if (!force && state.etaLastFetchKey === curFetchKey) {
+    const elapsed = now - state.etaCurLastFetchMs;
+    const movedM = (Number.isFinite(state.etaCurLastLat) && Number.isFinite(state.etaCurLastLng))
+      ? calcDistanceMeters(state.etaCurLastLat, state.etaCurLastLng, state.gpsLat, state.gpsLng)
       : 0;
-    if (elapsed < 12000 && movedM < 80) return;
+    if (elapsed < 12000 && movedM < 120) return;
   }
 
-  const coords = [];
-  const stopIndices = [];
-  let startIsCurStop = false;
-
-  if (hasLiveGps) {
-    coords.push(`${state.gpsLng.toFixed(6)},${state.gpsLat.toFixed(6)}`);
-  } else if (curIdx > 0) {
-    const pLat = getStopLat(state.tripStops[curIdx - 1]);
-    const pLng = getStopLng(state.tripStops[curIdx - 1]);
-    if (Number.isFinite(pLat) && Number.isFinite(pLng)) {
-      coords.push(`${pLng.toFixed(6)},${pLat.toFixed(6)}`);
-    } else {
-      startIsCurStop = true;
-    }
-  } else {
-    startIsCurStop = true;
-  }
-
-  const maxIdx = Math.min(state.tripStops.length - 1, curIdx + 6);
-  for (let i = curIdx; i <= maxIdx; i++) {
-    const lat = getStopLat(state.tripStops[i]);
-    const lng = getStopLng(state.tripStops[i]);
-    if (Number.isFinite(lat) && Number.isFinite(lng)) {
-      coords.push(`${lng.toFixed(6)},${lat.toFixed(6)}`);
-      stopIndices.push(i);
-    }
-  }
-
-  if (coords.length < 2) return;
-
-  state.etaLastFetchKey = fetchKey;
-  state.etaLastFetchMs = now;
-  if (hasLiveGps) {
-    state.etaLastLat = state.gpsLat;
-    state.etaLastLng = state.gpsLng;
-  }
+  state.etaLastFetchKey = curFetchKey;
+  state.etaCurLastFetchMs = now;
+  state.etaCurLastLat = state.gpsLat;
+  state.etaCurLastLng = state.gpsLng;
 
   try {
-    const url = `https://router.project-osrm.org/route/v1/driving/${coords.join(';')}?overview=false&steps=false`;
+    const coords = `${state.gpsLng.toFixed(6)},${state.gpsLat.toFixed(6)};${cLng.toFixed(6)},${cLat.toFixed(6)}`;
+    const url = `https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&annotations=duration,distance`;
     const res = await fetch(url);
     if (!res.ok) return;
     const data = await res.json();
-    const legs = data?.routes?.[0]?.legs;
-    if (!Array.isArray(legs) || legs.length === 0) return;
+    const leg = data?.routes?.[0]?.legs?.[0];
+    if (!leg) return;
 
     // 確認回覆時仍停留在同一個班次與站位
     if (!state.gpsEnabled || state.routeStage !== 'stops' || state.currentStopIdx !== curIdx) return;
 
-    let cumSec = 0;
-    if (startIsCurStop) {
-      // 起點本身就是目前站 (curIdx)
-      state.etaMap[stopIndices[0]] = { mins: 1, distM: 0, source: 'osrm' };
-      for (let li = 0; li < legs.length && (li + 1) < stopIndices.length; li++) {
-        const leg = legs[li];
-        cumSec += (leg.duration || 0) * 1.22 + 22;
-        state.etaMap[stopIndices[li + 1]] = {
-          mins: Math.max(1, Math.round(cumSec / 60)),
-          distM: Math.round(leg.distance || 0),
-          source: 'osrm'
-        };
-      }
+    state.etaCurDistM = Math.round(Number(leg.distance) || 0);
+    state.etaCurBaseSec = calcHkBusLegSeconds(leg);
+    if (state.osrmRouteCache && state.osrmRouteCache.routeKey === routeKey) {
+      applyOsrmCacheToEtaMap(curIdx, { sec: state.etaCurBaseSec, distM: state.etaCurDistM });
     } else {
-      for (let li = 0; li < legs.length && li < stopIndices.length; li++) {
-        const leg = legs[li];
-        cumSec += (leg.duration || 0) * 1.22 + (li > 0 ? 22 : 0);
-        state.etaMap[stopIndices[li]] = {
-          mins: Math.max(1, Math.round(cumSec / 60)),
-          distM: Math.round(leg.distance || 0),
-          source: 'osrm'
-        };
-      }
+      const effSec = blendCurrentLegWithGpsSpeed(state.etaCurBaseSec, state.etaCurDistM);
+      state.etaMap[curIdx] = {
+        mins: Math.max(1, Math.round(effSec / 60)),
+        distM: state.etaCurDistM,
+        source: 'osrm'
+      };
     }
     updateEtaDomInPlace();
   } catch (_) {
