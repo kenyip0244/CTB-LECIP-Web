@@ -417,7 +417,9 @@ function loadSavedDriverProfile() {
       const obj = JSON.parse(raw);
       const name = String(obj?.name || '').trim();
       const staffNo = String(obj?.staffNo || '').trim();
-      if (name || staffNo) return { name, staffNo };
+      if ((name && !/^loading/i.test(name)) || staffNo) {
+        return { name: /^loading/i.test(name) ? '' : name, staffNo };
+      }
     }
   } catch (_) {}
   return { name: 'KEN YIP', staffNo: '0001' };
@@ -482,6 +484,16 @@ const state = {
   etaCurLastLat: null,
   etaCurLastLng: null,
   osrmRouteCache: null,
+  govEtaEnabled: (() => {
+    try { return localStorage.getItem('ctb_lecip_gov_eta') !== '0'; } catch (_) { return true; }
+  })(),
+  govStopDetailCache: {},
+  govRouteMapCache: {},
+  govEtaLastFetchMs: 0,
+  govEtaLastFetchKey: '',
+  govEtaSource: 'est', // 'gov' | 'osrm' | 'est'
+  govEtaOverrides: {},
+  govLockedOffsetSec: null,
   gpsArrivedCur: false,
   gpsMinDistToCur: Infinity,
   stopProgressPct: 25,
@@ -2605,10 +2617,15 @@ function renderTopStatus() {
     incBadge.classList.toggle('hidden', !inIncident);
   }
 
-  // 車長電子名牌（手動輸入 5 位數員工編號時改以黃色顯示）
+  // 車長電子名牌（手動輸入 5 位數員工編號時改以黃色顯示；避免停留在 Loading...）
   const drvEl = document.getElementById('btnDriverBadge');
   if (drvEl) {
-    drvEl.textContent = state.driverId;
+    const rawDrv = String(state.driverId || '').trim();
+    const safeDrv = (!rawDrv || /^loading/i.test(rawDrv))
+      ? (state.defaultDriverLabel || formatDriverLabel(state.driverName, state.driverStaffNo))
+      : rawDrv;
+    if (state.driverId !== safeDrv) state.driverId = safeDrv;
+    drvEl.textContent = safeDrv;
     drvEl.className = state.isManualDriver
       ? 'mt-1 text-[13px] font-black text-yellow-300 hover:text-yellow-200 truncate block text-left leading-tight'
       : 'mt-1 text-[13px] font-extrabold text-zinc-100 hover:text-amber-300 truncate block text-left leading-tight';
@@ -3598,14 +3615,378 @@ function estimateFallbackEtas(curIdx) {
       legSec = blendCurrentLegWithGpsSpeed(legSec, legDistM);
     }
     cumSec += legSec + (i > curIdx ? ETA_STOP_DWELL_SEC : 0);
-    if (!state.etaMap[i] || state.etaMap[i].source !== 'osrm') {
+    if (!state.etaMap[i] || (state.etaMap[i].source !== 'osrm' && state.etaMap[i].source !== 'gov' && state.etaMap[i].source !== 'gov-offset')) {
       state.etaMap[i] = {
         mins: Math.max(1, Math.round(cumSec / 60)),
         distM: legDistM,
+        baseSec: cumSec,
         source: 'est'
       };
     }
   }
+}
+
+// ============ 政府開放數據（rt.data.gov.hk）城巴實時 ETA 雙重校準引擎 ============
+const GOV_ETA_INTERVAL_MS = 18000;
+const GOV_STOP_MATCH_MAX_M = 80;
+
+function normalizeGovStopName(name) {
+  return String(name || '')
+    .trim()
+    .split(/[,，]/)[0]
+    .replace(/（/g, '(')
+    .replace(/）/g, ')')
+    .replace(/\s+/g, '')
+    .toLowerCase();
+}
+
+function getGovEtaSourceBadgeMeta() {
+  if (!state.gpsEnabled) {
+    return { text: '', cls: 'hidden' };
+  }
+  if (state.govEtaEnabled && state.govEtaSource === 'gov') {
+    return {
+      text: state.lang === 'en' ? 'Live Calibrated' : '實時校準',
+      cls: 'bg-emerald-600 text-white'
+    };
+  }
+  if (state.govEtaSource === 'osrm') {
+    return {
+      text: state.lang === 'en' ? 'OSRM Road' : '路網推算',
+      cls: 'bg-[#0074f0] text-white'
+    };
+  }
+  return {
+    text: state.lang === 'en' ? 'Est.' : '離線估算',
+    cls: 'bg-zinc-600 text-white'
+  };
+}
+
+function resolveGovDirection(trip) {
+  const b = String(trip?.bound || '').trim().toUpperCase();
+  if (b === 'I' || b === 'INBOUND') return 'inbound';
+  if (b === 'O' || b === 'OUTBOUND') return 'outbound';
+  return 'outbound';
+}
+
+async function fetchGovStopDetail(govStopId) {
+  const gid = String(govStopId || '').trim();
+  if (!gid) return null;
+  if (state.govStopDetailCache[gid]) return state.govStopDetailCache[gid];
+  try {
+    const res = await fetch(`https://rt.data.gov.hk/v2/transport/citybus/stop/${encodeURIComponent(gid)}`);
+    if (!res.ok) return null;
+    const json = await res.json();
+    const d = json?.data;
+    if (!d) return null;
+    const lat = Number(d.lat);
+    const lng = Number(d.long ?? d.lng ?? d.lon);
+    const info = {
+      govStopId: gid,
+      nameTc: String(d.name_tc || '').trim(),
+      nameEn: String(d.name_en || '').trim(),
+      lat: Number.isFinite(lat) ? lat : null,
+      lng: Number.isFinite(lng) ? lng : null
+    };
+    state.govStopDetailCache[gid] = info;
+    return info;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function fetchGovRouteStopDetails(routeNo, dir) {
+  const rsUrl = `https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/${encodeURIComponent(routeNo)}/${dir}`;
+  const res = await fetch(rsUrl);
+  if (!res.ok) return [];
+  const json = await res.json();
+  const rows = Array.isArray(json?.data) ? json.data : [];
+  if (!rows.length) return [];
+
+  rows.sort((a, b) => Number(a.seq) - Number(b.seq));
+  const out = new Array(rows.length);
+  const CONCURRENCY = 8;
+  for (let i = 0; i < rows.length; i += CONCURRENCY) {
+    const batch = rows.slice(i, i + CONCURRENCY);
+    const details = await Promise.all(batch.map(r => fetchGovStopDetail(r.stop)));
+    for (let j = 0; j < batch.length; j++) {
+      const r = batch[j];
+      const d = details[j] || {};
+      out[i + j] = {
+        seq: Number(r.seq),
+        govStopId: String(r.stop || '').trim(),
+        nameTc: d.nameTc || '',
+        lat: d.lat ?? null,
+        lng: d.lng ?? null
+      };
+    }
+  }
+  return out;
+}
+
+function buildLocalToGovStopMap(localStops, govStops) {
+  const map = {}; // localStopId -> govStopId
+  const byLocalIdx = {}; // idx -> govStopId
+  const usedGovSeq = new Set();
+
+  for (let i = 0; i < localStops.length; i++) {
+    const st = localStops[i];
+    const localId = String(st?.stopId ?? st?.id ?? i);
+    const lat = getStopLat(st);
+    const lng = getStopLng(st);
+    const normName = normalizeGovStopName(st?.nameTc || st?.name || '');
+
+    let best = null;
+    let bestDist = Infinity;
+
+    // 1. 優先比對距離最近且 80 公尺內的座標
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      for (const gs of govStops) {
+        if (!Number.isFinite(gs.lat) || !Number.isFinite(gs.lng)) continue;
+        const d = calcDistanceMeters(lat, lng, gs.lat, gs.lng);
+        const penalty = usedGovSeq.has(gs.seq) ? 15 : 0;
+        if (d <= GOV_STOP_MATCH_MAX_M && (d + penalty) < bestDist) {
+          bestDist = d + penalty;
+          best = gs;
+        }
+      }
+    }
+
+    // 2. 其次比對繁體站名（去除逗號後路段名與括號差異）
+    if (!best && normName) {
+      for (const gs of govStops) {
+        if (usedGovSeq.has(gs.seq)) continue;
+        if (normalizeGovStopName(gs.nameTc) === normName) {
+          best = gs;
+          break;
+        }
+      }
+      if (!best) {
+        for (const gs of govStops) {
+          const gn = normalizeGovStopName(gs.nameTc);
+          if (gn && (gn === normName || gn.includes(normName) || normName.includes(gn))) {
+            best = gs;
+            break;
+          }
+        }
+      }
+    }
+
+    if (best && best.govStopId) {
+      usedGovSeq.add(best.seq);
+      map[localId] = best.govStopId;
+      byLocalIdx[i] = best.govStopId;
+    }
+  }
+  return { map, byLocalIdx, matchedCount: Object.keys(byLocalIdx).length };
+}
+
+async function ensureGovStopMapping(routeNo, trip, localStops) {
+  const cleanRoute = String(routeNo || '').trim().toUpperCase();
+  if (!cleanRoute || !Array.isArray(localStops) || !localStops.length) return null;
+
+  let dir = resolveGovDirection(trip);
+  const cacheKey = `${cleanRoute}|${dir}|${localStops.length}`;
+  if (state.govRouteMapCache[cacheKey]) return state.govRouteMapCache[cacheKey];
+
+  let govStops = await fetchGovRouteStopDetails(cleanRoute, dir);
+  let built = govStops.length ? buildLocalToGovStopMap(localStops, govStops) : { map: {}, byLocalIdx: {}, matchedCount: 0 };
+
+  // 若首尾站方向似乎相反，自動嘗試另一方向比對
+  const minRatio = built.matchedCount / localStops.length;
+  if (minRatio < 0.45) {
+    const altDir = dir === 'inbound' ? 'outbound' : 'inbound';
+    const altStops = await fetchGovRouteStopDetails(cleanRoute, altDir);
+    if (altStops.length) {
+      const altBuilt = buildLocalToGovStopMap(localStops, altStops);
+      if (altBuilt.matchedCount > built.matchedCount) {
+        dir = altDir;
+        govStops = altStops;
+        built = altBuilt;
+      }
+    }
+  }
+
+  const result = {
+    routeNo: cleanRoute,
+    dir,
+    dirCode: dir === 'inbound' ? 'I' : 'O',
+    map: built.map,
+    byLocalIdx: built.byLocalIdx,
+    matchedCount: built.matchedCount,
+    totalLocal: localStops.length,
+    list: govStops,
+    fetchedAt: Date.now()
+  };
+  state.govRouteMapCache[cacheKey] = result;
+  return result;
+}
+
+async function refreshGovEtaCalibration(curIdx, routeKey, force = false) {
+  if (!state.govEtaEnabled || !state.gpsEnabled || state.routeStage !== 'stops' || !state.tripStops.length) {
+    state.govEtaOverrides = {};
+    state.govLockedOffsetSec = null;
+    if (state.govEtaSource === 'gov') state.govEtaSource = state.osrmRouteCache?.routeKey === routeKey ? 'osrm' : 'est';
+    return;
+  }
+
+  const now = Date.now();
+  const fetchKey = `${routeKey}|${curIdx}`;
+  if (!force && state.govEtaLastFetchKey === fetchKey && (now - state.govEtaLastFetchMs) < GOV_ETA_INTERVAL_MS) {
+    return;
+  }
+
+  const routeNo = String(state.selectedRouteNo || '').trim().toUpperCase();
+  if (!routeNo) return;
+
+  state.govEtaLastFetchKey = fetchKey;
+  state.govEtaLastFetchMs = now;
+
+  try {
+    const mapping = await ensureGovStopMapping(routeNo, state.selectedTrip, state.tripStops);
+    if (!mapping || !mapping.matchedCount) return;
+
+    // 確認回覆時仍在同一班次與站位
+    if (!state.govEtaEnabled || !state.gpsEnabled || state.routeStage !== 'stops' || state.currentStopIdx !== curIdx) return;
+
+    // 查詢目前下一站及後方 3 個關鍵站（共最多 4 站）的官方實時 ETA
+    const targetIndices = [];
+    for (let i = curIdx; i < state.tripStops.length && targetIndices.length < 4; i++) {
+      if (mapping.byLocalIdx[i]) targetIndices.push(i);
+    }
+    if (!targetIndices.length) return;
+
+    const etaResults = await Promise.all(targetIndices.map(async idx => {
+      const gid = mapping.byLocalIdx[idx];
+      try {
+        const res = await fetch(`https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/${encodeURIComponent(gid)}/${encodeURIComponent(routeNo)}`);
+        if (!res.ok) return { idx, rows: [] };
+        const json = await res.json();
+        const rawRows = Array.isArray(json?.data) ? json.data : [];
+        const filtered = rawRows
+          .filter(r => {
+            const d = String(r.dir || '').toUpperCase();
+            return (!mapping.dirCode || d.startsWith(mapping.dirCode)) && r.eta;
+          })
+          .map(r => ({
+            etaSeq: Number(r.eta_seq) || 0,
+            etaMs: Date.parse(r.eta),
+            rmkTc: String(r.rmk_tc || '').trim()
+          }))
+          .filter(r => Number.isFinite(r.etaMs) && (r.etaMs - now) >= -30000)
+          .sort((a, b) => a.etaMs - b.etaMs);
+        return { idx, rows: filtered };
+      } catch (_) {
+        return { idx, rows: [] };
+      }
+    }));
+
+    if (!state.govEtaEnabled || !state.gpsEnabled || state.routeStage !== 'stops' || state.currentStopIdx !== curIdx) return;
+
+    // 鎖定當前所乘班次：找出與 OSRM 基準剩餘時間最接近的官方班次
+    let anchor = null;
+    for (const item of etaResults) {
+      if (!item.rows.length) continue;
+      const baseSec = Number(state.etaMap[item.idx]?.baseSec);
+      if (!Number.isFinite(baseSec) || baseSec <= 0) continue;
+      let bestRow = null;
+      let bestDiff = Infinity;
+      for (const r of item.rows) {
+        const govSec = Math.max(0, (r.etaMs - now) / 1000);
+        const diff = Math.abs(govSec - baseSec);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestRow = { ...r, govSec };
+        }
+      }
+      const maxAllowedDiff = Math.max(480, baseSec * 0.75);
+      if (bestRow && bestDiff <= maxAllowedDiff) {
+        anchor = { idx: item.idx, baseSec, govSec: bestRow.govSec, etaMs: bestRow.etaMs };
+        break;
+      }
+    }
+
+    if (!anchor) {
+      state.govEtaOverrides = {};
+      state.govLockedOffsetSec = null;
+      state.govEtaSource = state.osrmRouteCache?.routeKey === routeKey ? 'osrm' : 'est';
+      updateEtaDomInPlace();
+      return;
+    }
+
+    let latestOffsetSec = anchor.govSec - anchor.baseSec;
+    const overrides = {};
+    overrides[anchor.idx] = {
+      etaMs: anchor.etaMs,
+      mins: Math.max(1, Math.round(anchor.govSec / 60)),
+      source: 'gov'
+    };
+
+    const byIdx = new Map(etaResults.map(x => [x.idx, x.rows]));
+    for (let i = curIdx; i < state.tripStops.length; i++) {
+      if (i === anchor.idx) continue;
+      const baseSec = Number(state.etaMap[i]?.baseSec);
+      if (!Number.isFinite(baseSec)) continue;
+      const expectedSec = Math.max(15, baseSec + latestOffsetSec);
+      const rows = byIdx.get(i) || [];
+      let matched = null;
+      let minDiff = Infinity;
+      for (const r of rows) {
+        const govSec = Math.max(0, (r.etaMs - now) / 1000);
+        const d = Math.abs(govSec - expectedSec);
+        if (d <= 360 && d < minDiff) {
+          minDiff = d;
+          matched = { ...r, govSec };
+        }
+      }
+      if (matched) {
+        latestOffsetSec = matched.govSec - baseSec;
+        overrides[i] = {
+          etaMs: matched.etaMs,
+          mins: Math.max(1, Math.round(matched.govSec / 60)),
+          source: 'gov'
+        };
+      } else {
+        const adjSec = Math.max(30, baseSec + latestOffsetSec);
+        overrides[i] = {
+          etaMs: now + adjSec * 1000,
+          mins: Math.max(1, Math.round(adjSec / 60)),
+          source: 'gov-offset'
+        };
+      }
+    }
+
+    state.govLockedOffsetSec = latestOffsetSec;
+    state.govEtaOverrides = overrides;
+    state.govEtaSource = 'gov';
+
+    // 將校準結果寫入 state.etaMap 並更新畫面
+    for (const [idxStr, ov] of Object.entries(overrides)) {
+      const idx = Number(idxStr);
+      if (state.etaMap[idx]) {
+        state.etaMap[idx].mins = ov.mins;
+        state.etaMap[idx].source = ov.source;
+      }
+    }
+    updateEtaDomInPlace();
+  } catch (_) {
+    // 離線或政府 API 逾時時自動降級回 OSRM 路網推算
+  }
+}
+
+function applyGovOverridesToEtaMap() {
+  if (!state.govEtaEnabled || !state.govEtaOverrides) return false;
+  const now = Date.now();
+  let applied = false;
+  for (const [idxStr, ov] of Object.entries(state.govEtaOverrides)) {
+    const idx = Number(idxStr);
+    if (!state.etaMap[idx] || !ov || !Number.isFinite(ov.etaMs)) continue;
+    const remSec = Math.max(30, (ov.etaMs - now) / 1000);
+    state.etaMap[idx].mins = Math.max(1, Math.round(remSec / 60));
+    state.etaMap[idx].source = ov.source || 'gov';
+    applied = true;
+  }
+  return applied;
 }
 
 function updateEtaDomInPlace() {
@@ -3615,16 +3996,23 @@ function updateEtaDomInPlace() {
   const minEl = document.getElementById('etaCurMins');
   const distEl = document.getElementById('etaCurDist');
   const arrowEl = document.getElementById('etaCurArrow');
+  const badgeEl = document.getElementById('etaSourceBadge');
   const isArrived = Boolean(state.gpsEnabled && (state.gpsArrivedCur || state.stopProgressPct >= 100));
   if (minEl && curEta) {
     minEl.textContent = state.lang === 'en' ? `${curEta.mins} min` : `${curEta.mins}分鐘`;
   }
   if (arrowEl) arrowEl.classList.toggle('hidden', isArrived);
   if (distEl) {
-    const d = (state.gpsEnabled && state.gpsDistanceM != null && curEta?.source !== 'osrm')
+    const isRoadDist = curEta && (curEta.source === 'osrm' || curEta.source === 'gov' || curEta.source === 'gov-offset');
+    const d = (state.gpsEnabled && state.gpsDistanceM != null && !isRoadDist)
       ? state.gpsDistanceM
       : (curEta ? curEta.distM : state.gpsDistanceM);
     distEl.textContent = formatDistanceLabel(d);
+  }
+  if (badgeEl) {
+    const meta = getGovEtaSourceBadgeMeta();
+    badgeEl.textContent = meta.text;
+    badgeEl.className = `inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black leading-none shrink-0 ${meta.cls}`;
   }
   document.querySelectorAll('[data-eta-idx]').forEach(el => {
     const idx = Number(el.dataset.etaIdx);
@@ -3656,7 +4044,7 @@ function applyOsrmCacheToEtaMap(curIdx, curLegOverride = null) {
       curBaseSec = prevLeg.sec;
     }
   } else if (curIdx === 0 && !curLegOverride) {
-    state.etaMap[0] = { mins: 1, distM: 0, source: 'osrm' };
+    state.etaMap[0] = { mins: 1, distM: 0, baseSec: 0, source: 'osrm' };
   }
 
   const effCurSec = (curIdx === 0 && !curLegOverride) ? 0 : blendCurrentLegWithGpsSpeed(curBaseSec, curDistM);
@@ -3665,6 +4053,7 @@ function applyOsrmCacheToEtaMap(curIdx, curLegOverride = null) {
     state.etaMap[curIdx] = {
       mins: Math.max(1, Math.round(cumSec / 60)),
       distM: Math.round(curDistM),
+      baseSec: cumSec,
       source: 'osrm'
     };
   }
@@ -3676,8 +4065,12 @@ function applyOsrmCacheToEtaMap(curIdx, curLegOverride = null) {
     state.etaMap[i + 1] = {
       mins: Math.max(1, Math.round(cumSec / 60)),
       distM: Math.round(leg.distM),
+      baseSec: cumSec,
       source: 'osrm'
     };
+  }
+  if (!applyGovOverridesToEtaMap()) {
+    state.govEtaSource = 'osrm';
   }
   return true;
 }
@@ -3804,6 +4197,11 @@ async function refreshRouteEtas(force = false) {
     updateEtaDomInPlace();
   } catch (_) {
     // 離線或限流時維持本地推算 ETA
+  }
+
+  // 3. 政府開放數據（rt.data.gov.hk）城巴實時 ETA 雙重校準（鎖定當前所乘班次）
+  if (state.govEtaEnabled) {
+    refreshGovEtaCalibration(curIdx, routeKey, force);
   }
 }
 
@@ -4149,13 +4547,17 @@ function renderStopsView(vp, bar) {
   const curDistText = formatDistanceLabel(curEta.distM);
   const hasGpsFix = Number.isFinite(state.gpsLat) && Number.isFinite(state.gpsLng);
   const isArrived = Boolean(state.gpsEnabled && (state.gpsArrivedCur || state.stopProgressPct >= 100));
+  const etaBadgeMeta = getGovEtaSourceBadgeMeta();
 
   vp.innerHTML = `
     <!-- 路線與分段標頭 -->
     <div class="px-3.5 py-2 ${headerBg} flex items-stretch justify-between gap-2 shrink-0">
       <div class="min-w-0 flex flex-col justify-center">
         <div class="text-[20px] font-black tracking-tight leading-snug truncate">${esc(state.selectedRouteNo)}-${esc(dest || '終點')}-${esc(getEffectiveWebTripSeq(trip, state.selectedTripSeq || 1))}</div>
-        <div class="text-[15px] font-extrabold leading-snug truncate mt-0.5 opacity-90">${esc(remark)}</div>
+        <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
+          <div class="text-[15px] font-extrabold leading-snug truncate opacity-90">${esc(remark)}</div>
+          <span id="etaSourceBadge" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black leading-none shrink-0 ${etaBadgeMeta.cls}">${esc(etaBadgeMeta.text)}</span>
+        </div>
       </div>
       <div class="w-[74px] py-1 rounded-[3px] border ${secBoxCls} flex flex-col items-center justify-center shrink-0">
         <div class="text-[12px] font-extrabold leading-none opacity-85">分段</div>
@@ -5095,6 +5497,18 @@ function renderSettingsView(vp, bar) {
           </svg>
           <span class="text-[11px] font-bold leading-tight">${isEn ? 'Duty Schedule' : '預定班次'}</span>
         </button>
+
+        <!-- 7. 實時 ETA 雙重校準（rt.data.gov.hk） -->
+        <button id="prefGovEta" class="col-span-3 h-[54px] rounded-[14px] ${state.govEtaEnabled ? 'bg-emerald-600 text-white' : 'bg-[#5a6069] text-zinc-100'} active:brightness-90 flex items-center justify-between px-3.5 shadow-sm">
+          <div class="flex items-center gap-2 min-w-0">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+            <span class="text-[12px] font-bold leading-tight truncate">${isEn ? 'Live ETA Dual Calibration (rt.data.gov.hk)' : '實時 ETA 雙重校準（rt.data.gov.hk）'}</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-black shrink-0 ${state.govEtaEnabled ? 'bg-white text-emerald-700' : 'bg-black/30 text-zinc-200'}">${state.govEtaEnabled ? (isEn ? 'ON' : '開') : (isEn ? 'OFF' : '關')}</span>
+        </button>
       </div>
     `;
     bar.className = blackBarCls;
@@ -5118,6 +5532,21 @@ function renderSettingsView(vp, bar) {
     document.getElementById('prefDcpTest').onclick = () => playDcpSoundTest();
     document.getElementById('prefStaffId').onclick = () => openStaffIdModal();
     document.getElementById('prefSchedule').onclick = () => { state.settingsPage = 'schedule'; renderAll(); };
+    document.getElementById('prefGovEta').onclick = () => {
+      state.govEtaEnabled = !state.govEtaEnabled;
+      try { localStorage.setItem('ctb_lecip_gov_eta', state.govEtaEnabled ? '1' : '0'); } catch (_) {}
+      if (!state.govEtaEnabled) {
+        state.govEtaOverrides = {};
+        state.govLockedOffsetSec = null;
+        if (state.govEtaSource === 'gov') state.govEtaSource = state.osrmRouteCache ? 'osrm' : 'est';
+        showToast(state.lang === 'en' ? 'Live ETA calibration OFF (OSRM only)' : '已關閉實時 ETA 校準（僅使用路網推算）');
+      } else {
+        state.govEtaLastFetchMs = 0;
+        showToast(state.lang === 'en' ? 'Live ETA calibration ON' : '已開啟實時 ETA 雙重校準');
+        if (state.routeStage === 'stops' && state.gpsEnabled) refreshRouteEtas(true);
+      }
+      renderAll();
+    };
     document.getElementById('botSetBack').onclick = () => { state.settingsPage = 'menu'; renderAll(); };
     return;
   }
@@ -5843,11 +6272,13 @@ function runBootSequence(isReplay = false) {
     .then(() => {
       dataDone = true;
       if (diagStatus) diagStatus.textContent = `READY (${state.uniqueRouteNos.length} ROUTES)`;
+      renderTopStatus();
       if (minTimePassed) tryClose();
     })
     .catch(err => {
       dataDone = true;
       if (diagStatus) diagStatus.textContent = 'LOAD ERROR: ' + err.message;
+      renderTopStatus();
     });
 }
 
