@@ -3640,28 +3640,6 @@ function normalizeGovStopName(name) {
     .toLowerCase();
 }
 
-function getGovEtaSourceBadgeMeta() {
-  if (!state.gpsEnabled) {
-    return { text: '', cls: 'hidden' };
-  }
-  if (state.govEtaEnabled && state.govEtaSource === 'gov') {
-    return {
-      text: state.lang === 'en' ? 'Live Calibrated' : '實時校準',
-      cls: 'bg-emerald-600 text-white'
-    };
-  }
-  if (state.govEtaSource === 'osrm') {
-    return {
-      text: state.lang === 'en' ? 'OSRM Road' : '路網推算',
-      cls: 'bg-[#0074f0] text-white'
-    };
-  }
-  return {
-    text: state.lang === 'en' ? 'Est.' : '離線估算',
-    cls: 'bg-zinc-600 text-white'
-  };
-}
-
 function resolveGovDirection(trip) {
   const b = String(trip?.bound || '').trim().toUpperCase();
   if (b === 'I' || b === 'INBOUND') return 'inbound';
@@ -3996,7 +3974,6 @@ function updateEtaDomInPlace() {
   const minEl = document.getElementById('etaCurMins');
   const distEl = document.getElementById('etaCurDist');
   const arrowEl = document.getElementById('etaCurArrow');
-  const badgeEl = document.getElementById('etaSourceBadge');
   const isArrived = Boolean(state.gpsEnabled && (state.gpsArrivedCur || state.stopProgressPct >= 100));
   if (minEl && curEta) {
     minEl.textContent = state.lang === 'en' ? `${curEta.mins} min` : `${curEta.mins}分鐘`;
@@ -4008,11 +3985,6 @@ function updateEtaDomInPlace() {
       ? state.gpsDistanceM
       : (curEta ? curEta.distM : state.gpsDistanceM);
     distEl.textContent = formatDistanceLabel(d);
-  }
-  if (badgeEl) {
-    const meta = getGovEtaSourceBadgeMeta();
-    badgeEl.textContent = meta.text;
-    badgeEl.className = `inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black leading-none shrink-0 ${meta.cls}`;
   }
   document.querySelectorAll('[data-eta-idx]').forEach(el => {
     const idx = Number(el.dataset.etaIdx);
@@ -4547,17 +4519,13 @@ function renderStopsView(vp, bar) {
   const curDistText = formatDistanceLabel(curEta.distM);
   const hasGpsFix = Number.isFinite(state.gpsLat) && Number.isFinite(state.gpsLng);
   const isArrived = Boolean(state.gpsEnabled && (state.gpsArrivedCur || state.stopProgressPct >= 100));
-  const etaBadgeMeta = getGovEtaSourceBadgeMeta();
 
   vp.innerHTML = `
     <!-- 路線與分段標頭 -->
     <div class="px-3.5 py-2 ${headerBg} flex items-stretch justify-between gap-2 shrink-0">
-      <div class="min-w-0 flex flex-col justify-center">
+      <div class="min-w-0 flex-1 flex flex-col justify-center">
         <div class="text-[20px] font-black tracking-tight leading-snug truncate">${esc(state.selectedRouteNo)}-${esc(dest || '終點')}-${esc(getEffectiveWebTripSeq(trip, state.selectedTripSeq || 1))}</div>
-        <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
-          <div class="text-[15px] font-extrabold leading-snug truncate opacity-90">${esc(remark)}</div>
-          <span id="etaSourceBadge" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-black leading-none shrink-0 ${etaBadgeMeta.cls}">${esc(etaBadgeMeta.text)}</span>
-        </div>
+        <div class="text-[15px] font-extrabold leading-snug truncate mt-0.5 opacity-90">${esc(remark)}</div>
       </div>
       <div class="w-[74px] py-1 rounded-[3px] border ${secBoxCls} flex flex-col items-center justify-center shrink-0">
         <div class="text-[12px] font-extrabold leading-none opacity-85">分段</div>
