@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-31T12:43:42.563Z",
+  "updatedAt": "2027-01-01T00:12:04.509Z",
   "confirmed": {
     "2": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1312_a.mp3",
     "3": "audio/NWS HOF_Stopreporter/GX7767Electronics/GX7767_Telargosystem/Sound/HKOWS/1226_a.mp3",
@@ -23188,8 +23188,7 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -24383,8 +24382,7 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H2",
-        "H20"
+        "H2"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -24871,8 +24869,7 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
@@ -35650,7 +35647,7 @@
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-12-03T12:34:10.489Z",
+      "updatedAt": "2026-12-13T01:17:47.738Z",
       "updatedBy": "Ken"
     },
     {
@@ -36037,7 +36034,7 @@
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-12-03T12:59:54.970Z",
+      "updatedAt": "2026-12-13T01:18:09.247Z",
       "updatedBy": "Ken"
     },
     {
@@ -43871,13 +43868,12 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-30T10:33:43.262Z",
+      "updatedAt": "2026-11-26T09:48:23.477Z",
       "updatedBy": "Ken"
     },
     {
@@ -44918,13 +44914,12 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H2",
-        "H20"
+        "H2"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-30T10:33:43.262Z",
+      "updatedAt": "2026-11-26T10:11:59.357Z",
       "updatedBy": "Ken"
     },
     {
@@ -45344,13 +45339,12 @@
       ],
       "routeMode": "specific",
       "routes": [
-        "H1",
-        "H20"
+        "H1"
       ],
       "tripMode": "all",
       "tripNames": [],
       "note": "",
-      "updatedAt": "2026-11-30T10:33:43.262Z",
+      "updatedAt": "2026-11-26T09:50:35.915Z",
       "updatedBy": "Ken"
     },
     {
@@ -46782,10 +46776,11 @@
       "routes": [],
       "tripNames": [
         "A17-機場 (地面運輸中心)-1",
-        "A23-機場 (地面運輸中心)-1"
+        "A23-機場 (地面運輸中心)-1",
+        "A25S-去程-1"
       ],
       "note": "",
-      "updatedAt": "2026-11-24T14:59:00.283Z",
+      "updatedAt": "2026-12-04T15:36:09.040Z",
       "updatedBy": "Ken"
     },
     {
@@ -46811,143 +46806,265 @@
       "updatedBy": "Ken"
     }
   ],
-  "specialBroadcasts": [
-    {
-      "audioPath": "audio/stops/H2 arr STF.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "360"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T10:10:20.738Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/H2K_return.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "219",
-        "1331",
-        "10000065",
-        "10000140",
-        "7041",
-        "4025",
-        "1279",
-        "10000344",
-        "9015"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2K"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T11:14:33.851Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/H2K arr STF.mp3",
-      "kind": "after_stop",
-      "stopIds": [
-        "360"
-      ],
-      "routeMode": "specific",
-      "routes": [
-        "H2K"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "中環碼頭 - 天星小輪",
-      "lat": 22.286702,
-      "lng": 114.160186,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-26T11:29:08.596Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/CTB Peak route.mp3",
-      "kind": "location",
-      "stopIds": [],
-      "routeMode": "all",
-      "routes": [],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": 22.353567,
-      "lng": 114.082492,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-28T13:01:36.912Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/+Approaching Airport.mp3",
-      "kind": "location",
-      "stopIds": [],
-      "routeMode": "all",
-      "routes": [],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": 22.29273,
-      "lng": 113.938648,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-28T13:26:32.798Z",
-      "updatedBy": "Ken"
-    },
-    {
-      "audioPath": "audio/stops/Safety announcement from CTB HONG KONG CITYSIGHTSEEING.mp3",
-      "kind": "random_all",
-      "stopIds": [],
-      "routeMode": "specific",
-      "routes": [
-        "H1",
-        "H2",
-        "H2K",
-        "H3",
-        "H4"
-      ],
-      "tripMode": "all",
-      "tripNames": [],
-      "locationName": "",
-      "lat": null,
-      "lng": null,
-      "radiusM": 80,
-      "excludeRoutes": [],
-      "intervalMin": 5,
-      "note": "",
-      "updatedAt": "2026-11-29T02:52:08.553Z",
-      "updatedBy": "Ken"
-    }
-  ],
+  "specialBroadcasts": [],
   "tripNames": {
+    "18R|O|c8lyiz": {
+      "bound": "O",
+      "customStops": [
+        {
+          "seq": 1,
+          "stopId": "1441",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 2,
+          "stopId": "28",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 3,
+          "stopId": "647",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 4,
+          "stopId": "13071",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 5,
+          "stopId": "30",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 6,
+          "stopId": "31",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 7,
+          "stopId": "1305",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 8,
+          "stopId": "1306",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 9,
+          "stopId": "144",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 10,
+          "stopId": "3263",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 11,
+          "stopId": "146",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 12,
+          "stopId": "147",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 13,
+          "stopId": "12982",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 14,
+          "stopId": "180",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 15,
+          "stopId": "151",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 16,
+          "stopId": "152",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 17,
+          "stopId": "3001",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 18,
+          "stopId": "3268",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 19,
+          "stopId": "33",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 20,
+          "stopId": "3002",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 21,
+          "stopId": "35",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 22,
+          "stopId": "36",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 23,
+          "stopId": "3253",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 24,
+          "stopId": "155",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 25,
+          "stopId": "1560",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 26,
+          "stopId": "3246",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 27,
+          "stopId": "40",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 28,
+          "stopId": "13038",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 29,
+          "stopId": "43",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 30,
+          "stopId": "1551",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 31,
+          "stopId": "12983",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 32,
+          "stopId": "914",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 33,
+          "stopId": "915",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 34,
+          "stopId": "1546",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 35,
+          "stopId": "916",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 36,
+          "stopId": "10000408",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 37,
+          "stopId": "1565",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 38,
+          "stopId": "190",
+          "sectionFare": 22.9,
+          "section": 1
+        },
+        {
+          "seq": 39,
+          "stopId": "188",
+          "sectionFare": 22.9,
+          "section": 1
+        }
+      ],
+      "defaultName": "18R-杏花邨-1",
+      "deleted": false,
+      "destTc": "杏花邨",
+      "fullFare": 22.9,
+      "isManual": true,
+      "labelCleared": false,
+      "name": "18R-杏花邨-1",
+      "origTc": "中環 (交易廣場)",
+      "patternId": "",
+      "routeId": "18R",
+      "serviceType": "c8lyiz",
+      "tripKey": "18R|O|c8lyiz",
+      "tripLabel": "正常路線",
+      "tripType": "normal",
+      "updatedAt": "2027-01-01T00:12:00.404Z",
+      "updatedBy": "Ken",
+      "viaText": "",
+      "customSeqNo": ""
+    },
     "388|O|c3hw6s": {
       "bound": "O",
       "customStops": [
@@ -47085,156 +47202,22 @@
     },
     "50R|O|cz42kv": {
       "bound": "O",
-      "customStops": [
-        {
-          "seq": 1,
-          "stopId": "2837",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.302319802091,
-            "lng": 114.18272304053,
-            "nameEn": "Hong Kong Coliseum",
-            "nameSc": "香港体育馆",
-            "nameTc": "香港體育館",
-            "numId": "2837",
-            "stopId": "2837",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 2,
-          "stopId": "3359",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.357549202091,
-            "lng": 114.01974185053,
-            "nameEn": "Tuen Mun Road Bus-Bus Interchange (Upper Level), Tuen Mun Road",
-            "nameSc": "屯门公路巴士转乘站(上层), 屯门公路",
-            "nameTc": "屯門公路巴士轉乘站(上層), 屯門公路",
-            "numId": "3359",
-            "stopId": "3359",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 3,
-          "stopId": "9819",
-          "sectionFare": 27.2,
-          "section": 1
-        },
-        {
-          "seq": 4,
-          "stopId": "9825",
-          "sectionFare": 27.2,
-          "section": 1
-        },
-        {
-          "seq": 5,
-          "stopId": "3431",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.413265072091,
-            "lng": 113.97983169053,
-            "nameEn": "Fu Tei, Tuen Mun Road",
-            "nameSc": "虎地, 屯门公路",
-            "nameTc": "虎地, 屯門公路",
-            "numId": "3431",
-            "stopId": "3431",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 6,
-          "stopId": "3351",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.415444592091,
-            "lng": 113.97967649053,
-            "nameEn": "Ng Lau Road, Lam Tei Interchange",
-            "nameSc": "五柳路, 蓝地交汇处",
-            "nameTc": "五柳路, 藍地交匯處",
-            "numId": "3351",
-            "stopId": "3351",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 7,
-          "stopId": "3209",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.414752742091,
-            "lng": 113.97739414053,
-            "nameEn": "Yan Tin Estate, Tsing Lun Road",
-            "nameSc": "欣田邨, 青麟路",
-            "nameTc": "欣田邨, 青麟路",
-            "numId": "3209",
-            "stopId": "3209",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 8,
-          "stopId": "10000011",
-          "sectionFare": 27.2,
-          "section": 1
-        },
-        {
-          "seq": 9,
-          "stopId": "3767",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.411996442091,
-            "lng": 113.97034985053,
-            "nameEn": "NOVO LAND, Yan Po Road",
-            "nameSc": "NOVO LAND, 欣宝路",
-            "nameTc": "NOVO LAND, 欣寶路",
-            "numId": "3767",
-            "stopId": "3767",
-            "subTc": ""
-          }
-        },
-        {
-          "seq": 10,
-          "stopId": "3752",
-          "sectionFare": 27.2,
-          "section": 1,
-          "apiStopMeta": {
-            "lat": 22.412839772091,
-            "lng": 113.96863947053,
-            "nameEn": "Wo Tin Estate",
-            "nameSc": "和田邨",
-            "nameTc": "和田邨",
-            "numId": "3752",
-            "stopId": "3752",
-            "subTc": ""
-          }
-        }
-      ],
       "defaultName": "50R-去程-1",
       "deleted": false,
-      "destTc": "和田邨",
-      "fullFare": 27.2,
+      "destTc": "去程",
       "isManual": true,
-      "labelCleared": false,
       "name": "50R-去程-1",
-      "origTc": "香港體育館",
-      "patternId": "",
+      "origTc": "",
       "routeId": "50R",
       "serviceType": "cz42kv",
       "tripKey": "50R|O|cz42kv",
       "tripLabel": "正常路線",
       "tripType": "normal",
-      "updatedAt": "2026-12-02T13:20:05.567Z",
+      "updatedAt": "2026-11-29T15:07:49.903Z",
       "updatedBy": "Ken",
       "viaText": "",
-      "customSeqNo": ""
+      "customSeqNo": "",
+      "fullFare": null
     },
     "73|I|1": {
       "bound": "I",
@@ -48067,7 +48050,6 @@
     },
     "A25S|O|c4elyf": {
       "bound": "O",
-      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -48132,7 +48114,8 @@
       "tripType": "normal",
       "updatedAt": "2026-12-01T03:12:57.689Z",
       "updatedBy": "成員-30vp",
-      "viaText": ""
+      "viaText": "",
+      "customSeqNo": ""
     },
     "A25|O|1": {
       "bound": "O",
@@ -49054,6 +49037,7 @@
     },
     "H20|O|c4qruz": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -49096,8 +49080,7 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T12:13:08.512Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "H4|O|cfgv2z": {
       "bound": "O",
@@ -49255,6 +49238,7 @@
     },
     "SP5B|O|czdb71": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -49403,11 +49387,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:16:06.722Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP9|O|czexvv": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -49646,11 +49630,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:17:36.456Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP10|O|czgxtn": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -49795,11 +49779,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:14:06.731Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP11|O|c4kzq2": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -49972,11 +49956,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:29:31.360Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP12|O|c4mhj8": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -50015,13 +49999,13 @@
       "tripKey": "SP12|O|c4mhj8",
       "tripLabel": "正常路線",
       "tripType": "normal",
-      "updatedAt": "2026-12-02T13:20:36.342Z",
+      "updatedAt": "2026-11-30T10:30:26.382Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP2A|O|czav0v": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -50104,11 +50088,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:14:50.687Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "SP2|O|cz5tz3": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -50165,11 +50149,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-29T15:10:09.618Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "R11|O|c4nqf1": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -50302,11 +50286,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:31:26.149Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "R22|O|c4op8h": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -50519,11 +50503,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:32:05.790Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "X1|I|c4tvaw": {
       "bound": "I",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -50554,11 +50538,11 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:36:03.781Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     },
     "X1|O|c4t00m": {
       "bound": "O",
+      "customSeqNo": "",
       "customStops": [
         {
           "seq": 1,
@@ -50589,8 +50573,7 @@
       "tripType": "normal",
       "updatedAt": "2026-11-30T10:35:25.694Z",
       "updatedBy": "Ken",
-      "viaText": "",
-      "customSeqNo": ""
+      "viaText": ""
     }
   }
 }
